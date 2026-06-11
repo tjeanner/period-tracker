@@ -10,11 +10,11 @@ part of 'app_lock_notifier.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AppLockNotifier)
-const appLockProvider = AppLockNotifierProvider._();
+final appLockProvider = AppLockNotifierProvider._();
 
 final class AppLockNotifierProvider
     extends $AsyncNotifierProvider<AppLockNotifier, bool> {
-  const AppLockNotifierProvider._()
+  AppLockNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -40,7 +40,6 @@ abstract class _$AppLockNotifier extends $AsyncNotifier<bool> {
   @$mustCallSuper
   @override
   void runBuild() {
-    final created = build();
     final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
     final element =
         ref.element
@@ -50,6 +49,6 @@ abstract class _$AppLockNotifier extends $AsyncNotifier<bool> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    element.handleCreate(ref, build);
   }
 }

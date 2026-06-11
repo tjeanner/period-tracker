@@ -49,3 +49,12 @@
 - **Pas de tests accessibilité pour la barre de navigation** — Semantics/focus order non testés. Hors AC.
 - **Pas d'écran d'erreur explicite au startup gate** — Erreurs provider non gérées dans `app.dart`; fallback implicite via `.asData?.value ?? false`. Spec silencieuse sur UX erreur.
 - **Tests startup_state ne couvrent pas le chemin AsyncLoading** — Les 3 tests awaite les futures avant lecture du provider; le comportement onboarding-par-défaut pendant le chargement n'est pas testé. Couverture optionnelle, non bloquante.
+
+## Deferred from: code review of 1-5-first-launch-privacy-screen (2026-06-11)
+
+- **Guard `state.hasValue` dans `markPrivacySeen()` vérifié après l'écriture async** — `settings_notifier.dart` vérifie `if (!state.hasValue) return` seulement après `prefs.setBool` ; dans une race condition (tap avant résolution du build), la prefs est écrite mais l'état in-memory n'est pas mis à jour. Survivable mais fragile. Adresser lors d'un refactor settings.
+- **`startupStateProvider` auto-dispose — flicker transitoire possible** — Si le Consumer ancêtre se démonte et remonte brièvement après `markPrivacySeen()`, le provider est recréé et peut retourner `onboarding` pendant un frame si `settingsProvider` n'a pas encore résolu. Architecture pre-existing.
+- **Claim "no internet permission" non vérifié au build** — La déclaration `privacyBlock2` est une promesse forte mais rien n'empêche une dépendance future d'ajouter la permission réseau silencieusement. Adresser dans une story CI/sécurité : ajouter un lint ou check sur `AndroidManifest.xml`.
+- **Disclaimer médical sans référence à un professionnel de santé** — Les régulations EU MDR et FDA recommandent une directive vers un professionnel de santé. Décision produit/légale pour une future story.
+- **`startupStateProvider` AsyncError path non testé** — Si `settingsProvider` émet `AsyncError` (corruption SharedPreferences), le fallback `onboarding` est le comportement attendu mais n'est pas couvert par un test. Pre-existing gap dans `startup_state_test.dart`.
+- **Test 200% scale — assertion `>= 52` triviale** — Le `SizedBox(height: 52)` contraint le bouton à exactement 52dp quelle que soit l'échelle ; l'assertion `greaterThanOrEqualTo(52)` est toujours vraie. La vraie garde est `tester.takeException()`. Adresser si un test de clipping visuel plus robuste est souhaité.

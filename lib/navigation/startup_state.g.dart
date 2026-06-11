@@ -10,12 +10,12 @@ part of 'startup_state.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(startupState)
-const startupStateProvider = StartupStateProvider._();
+final startupStateProvider = StartupStateProvider._();
 
 final class StartupStateProvider
     extends $FunctionalProvider<StartupState, StartupState, StartupState>
     with $Provider<StartupState> {
-  const StartupStateProvider._()
+  StartupStateProvider._()
     : super(
         from: null,
         argument: null,

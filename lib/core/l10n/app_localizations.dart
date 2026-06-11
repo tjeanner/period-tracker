@@ -133,6 +133,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @privacyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get privacyContinue;
+
+  /// No description provided for @privacyBlock1.
+  ///
+  /// In en, this message translates to:
+  /// **'All your data is stored on this device. It never leaves.'**
+  String get privacyBlock1;
+
+  /// No description provided for @privacyBlock2.
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no internet permission. Your data cannot be transmitted, by design.'**
+  String get privacyBlock2;
+
+  /// No description provided for @privacyBlock3.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, no email, no sign-up. Nothing is collected.'**
+  String get privacyBlock3;
+
+  /// No description provided for @privacyBlock4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is encrypted on-device using your device\'s secure storage.'**
+  String get privacyBlock4;
+
+  /// No description provided for @privacyDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Period Tracker is not a medical device and must not be relied upon as a method of contraception.'**
+  String get privacyDisclaimer;
 }
 
 class _AppLocalizationsDelegate

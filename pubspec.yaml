@@ -35,27 +35,32 @@ dependencies:
   intl: ^0.20.0
   cupertino_icons: ^1.0.8
   # State management
-  flutter_riverpod: ^3.0.0
-  riverpod_annotation: ^3.0.0
+  # NOTE: flutter_riverpod/riverpod pinned at 3.1.0 — upgrading to 3.3.2 requires
+  # riverpod_generator 4.0.4 + riverpod_lint 3.1.4 which both need analyzer ^12.0.0,
+  # incompatible with custom_lint 0.8.1 (latest, requires analyzer ^8.0.0).
+  # Unblock by removing custom_lint + riverpod_lint once custom_lint supports analyzer 12+.
+  flutter_riverpod: ^3.1.0
+  riverpod_annotation: ^4.0.0
   # Database
-  # NOTE: drift ^2.33.0 (AC 1) cannot be used — drift_dev >=2.32.1 requires analyzer >=10.0.0
-  # which is incompatible with custom_lint 0.8.1 (requires analyzer ^8.0.0, latest version).
-  # Pinned at 2.31.0 until custom_lint releases support for analyzer 10+.
+  # NOTE: drift pinned at 2.31.0 — drift_dev >=2.32.1 requires analyzer >=10.0.0,
+  # incompatible with custom_lint 0.8.1 (requires analyzer ^8.0.0, latest version).
+  # Same root blocker as riverpod above. Upgrade both together when custom_lint is updated.
   drift: ^2.31.0
-  sqlite3_flutter_libs: ^0.5.0
+  sqlite3_flutter_libs: ^0.6.0
   # Security
-  flutter_secure_storage: ^9.0.0
+  flutter_secure_storage: ^10.0.0
   # Auth
-  local_auth: ^2.0.0
+  local_auth: ^3.0.0
   # Notifications
-  flutter_local_notifications: ^18.0.0
+  flutter_local_notifications: ^22.0.0
   # Charts
-  fl_chart: ^0.69.0
+  fl_chart: ^1.2.0
   # External links
   url_launcher: ^6.0.0
   # Non-sensitive settings
   shared_preferences: ^2.0.0
   path_provider: ^2.1.5
+  path: ^1.9.0
 
 dev_dependencies:
   flutter_test:
@@ -63,16 +68,17 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   # Code generation
   build_runner: ^2.4.0
-  # NOTE: drift_dev ^2.33.0 (AC 2) cannot be used — see drift comment above.
+  # NOTE: drift_dev pinned at 2.31.0 — see drift comment above.
   drift_dev: ^2.31.0
-  riverpod_generator: ^3.0.3
+  riverpod_generator: ^4.0.0
   # Linting
-  # NOTE: custom_lint bumped to ^0.8.1 (AC 2 specifies ^0.7.0) to resolve
-  # version conflicts with riverpod_lint ^3.0.3 and riverpod_generator ^3.0.3.
-  riverpod_lint: ^3.0.3
+  # NOTE: custom_lint 0.8.1 is the LATEST version and is the root blocker for all upgrades.
+  # It requires analyzer ^8.0.0; riverpod_lint 3.1.4+ and drift_dev 2.32.1+ need analyzer >=10.0.0.
+  # Track: https://github.com/invertase/dart_custom_lint for analyzer 12+ support.
+  riverpod_lint: ^3.1.0
   custom_lint: ^0.8.1
   # Testing
-  mocktail: ^0.3.0
+  mocktail: ^1.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

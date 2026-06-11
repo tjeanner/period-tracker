@@ -25,4 +25,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get navSettings => 'Réglages';
+
+  @override
+  String get privacyContinue => 'Continuer';
+
+  @override
+  String get privacyBlock1 =>
+      'Toutes vos données sont stockées sur cet appareil. Elles ne le quittent jamais.';
+
+  @override
+  String get privacyBlock2 =>
+      'L\'application n\'a pas de permission internet. Vos données ne peuvent pas être transmises, par conception.';
+
+  @override
+  String get privacyBlock3 =>
+      'Aucun compte, aucun e-mail, aucune inscription. Rien n\'est collecté.';
+
+  @override
+  String get privacyBlock4 =>
+      'Vos données sont chiffrées sur l\'appareil grâce au stockage sécurisé de votre appareil.';
+
+  @override
+  String get privacyDisclaimer =>
+      'Suivi de cycle n\'est pas un dispositif médical et ne doit pas être utilisé comme méthode de contraception.';
 }

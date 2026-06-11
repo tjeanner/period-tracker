@@ -5,9 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../errors/app_exception.dart';
 
 class EncryptionService {
-  static const _storage = FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
-  );
+  static const _storage = FlutterSecureStorage();
   static const _keyName = 'db_key';
 
   static Future<void> deleteKey() async {

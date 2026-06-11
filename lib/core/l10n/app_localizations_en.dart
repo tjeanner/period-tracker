@@ -25,4 +25,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get privacyContinue => 'Continue';
+
+  @override
+  String get privacyBlock1 =>
+      'All your data is stored on this device. It never leaves.';
+
+  @override
+  String get privacyBlock2 =>
+      'The app has no internet permission. Your data cannot be transmitted, by design.';
+
+  @override
+  String get privacyBlock3 =>
+      'No account, no email, no sign-up. Nothing is collected.';
+
+  @override
+  String get privacyBlock4 =>
+      'Your data is encrypted on-device using your device\'s secure storage.';
+
+  @override
+  String get privacyDisclaimer =>
+      'Period Tracker is not a medical device and must not be relied upon as a method of contraception.';
 }

@@ -12,6 +12,8 @@ import '../features/trends/presentation/screens/trends_screen.dart';
 class _TabIndexNotifier extends Notifier<int> {
   @override
   int build() => 0;
+
+  void setIndex(int index) => state = index;
 }
 
 final _activeTabIndexProvider = NotifierProvider<_TabIndexNotifier, int>(
@@ -48,7 +50,7 @@ class MainNavigation extends ConsumerWidget {
     return NavigationBar(
       selectedIndex: index,
       onDestinationSelected:
-          (i) => ref.read(_activeTabIndexProvider.notifier).state = i,
+          (i) => ref.read(_activeTabIndexProvider.notifier).setIndex(i),
       destinations: _destinations(context),
     );
   }
@@ -57,7 +59,7 @@ class MainNavigation extends ConsumerWidget {
     final theme = Theme.of(context);
     return BottomNavigationBar(
       currentIndex: index,
-      onTap: (i) => ref.read(_activeTabIndexProvider.notifier).state = i,
+      onTap: (i) => ref.read(_activeTabIndexProvider.notifier).setIndex(i),
       type: BottomNavigationBarType.fixed,
       backgroundColor: CupertinoColors.systemBackground.resolveFrom(context),
       selectedItemColor: theme.colorScheme.primary,
@@ -67,7 +69,7 @@ class MainNavigation extends ConsumerWidget {
   }
 
   List<NavigationDestination> _destinations(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return [
       NavigationDestination(
         icon: const Icon(Icons.calendar_month_outlined),
@@ -93,7 +95,7 @@ class MainNavigation extends ConsumerWidget {
   }
 
   List<BottomNavigationBarItem> _navBarItems(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return [
       BottomNavigationBarItem(
         icon: const Icon(Icons.calendar_month_outlined),
