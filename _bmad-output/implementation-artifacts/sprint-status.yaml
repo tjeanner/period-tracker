@@ -1,5 +1,5 @@
 # generated: 2026-06-11
-# last_updated: 2026-06-11
+# last_updated: 2026-06-11 (updated by create-story 1.1)
 # project: Period Tracker
 # project_key: NOKEY
 # tracking_system: file-system
@@ -35,7 +35,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 
 generated: 2026-06-11
-last_updated: 2026-06-11
+last_updated: 2026-06-11 (updated by code-review 1.4)
 project: Period Tracker
 project_key: NOKEY
 tracking_system: file-system
@@ -43,11 +43,11 @@ story_location: _bmad-output/implementation-artifacts
 
 development_status:
   # Epic 1: App Foundation, Privacy & Navigation Shell
-  epic-1: backlog
-  1-1-project-setup-and-build-configuration: backlog
-  1-2-encrypted-database-foundation: backlog
-  1-3-core-design-system: backlog
-  1-4-navigation-shell-and-startup-gate: backlog
+  epic-1: in-progress
+  1-1-project-setup-and-build-configuration: done
+  1-2-encrypted-database-foundation: done
+  1-3-core-design-system: done
+  1-4-navigation-shell-and-startup-gate: done
   1-5-first-launch-privacy-screen: backlog
   epic-1-retrospective: optional
 

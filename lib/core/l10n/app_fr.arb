@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "appName": "Suivi de cycle",
+  "appPlaceholder": "Suivi de cycle",
+  "navCalendar": "Calendrier",
+  "navTrends": "Tendances",
+  "navInfo": "Infos",
+  "navSettings": "Réglages"
+}

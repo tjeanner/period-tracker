@@ -1,26 +1,26 @@
 installation:
   version: 6.8.0
   installDate: 2026-06-10T10:24:07.847Z
-  lastUpdated: 2026-06-10T10:24:07.847Z
+  lastUpdated: 2026-06-11T16:43:41.971Z
 modules:
   - name: core
     version: 6.8.0
     installDate: 2026-06-10T10:24:07.204Z
-    lastUpdated: 2026-06-10T10:24:07.842Z
+    lastUpdated: 2026-06-11T16:43:41.967Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
     version: 6.8.0
     installDate: 2026-06-10T10:24:07.183Z
-    lastUpdated: 2026-06-10T10:24:07.842Z
+    lastUpdated: 2026-06-11T16:43:41.967Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: tea
     version: v1.19.0
     installDate: 2026-06-10T10:24:07.505Z
-    lastUpdated: 2026-06-10T10:24:07.843Z
+    lastUpdated: 2026-06-11T16:43:41.968Z
     source: external
     npmPackage: bmad-method-test-architecture-enterprise
     repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
@@ -29,7 +29,7 @@ modules:
   - name: automator
     version: main
     installDate: 2026-06-10T10:24:07.567Z
-    lastUpdated: 2026-06-10T10:24:07.844Z
+    lastUpdated: 2026-06-11T16:43:41.969Z
     source: external
     npmPackage: bmad-story-automator
     repoUrl: https://github.com/bmad-code-org/bmad-automator
@@ -38,7 +38,7 @@ modules:
   - name: cis
     version: v0.2.1
     installDate: 2026-06-10T10:24:07.583Z
-    lastUpdated: 2026-06-10T10:24:07.846Z
+    lastUpdated: 2026-06-11T16:43:41.970Z
     source: external
     npmPackage: bmad-creative-intelligence-suite
     repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
@@ -47,7 +47,7 @@ modules:
   - name: wds
     version: v0.4.3
     installDate: 2026-06-10T10:24:07.774Z
-    lastUpdated: 2026-06-10T10:24:07.847Z
+    lastUpdated: 2026-06-11T16:43:41.971Z
     source: external
     npmPackage: bmad-wds
     repoUrl: https://github.com/bmad-code-org/bmad-method-wds-expansion
@@ -55,4 +55,8 @@ modules:
     sha: cc16f09fcfab26d35635af1491f36a38a8431c8d
 ides:
   - claude-code
+  - codex
+  - cursor
   - gemini
+  - antigravity
+  - github-copilot

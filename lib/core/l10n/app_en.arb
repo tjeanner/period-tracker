@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appName": "Period Tracker",
+  "@appName": {
+    "description": "The application name"
+  },
+  "appPlaceholder": "Period Tracker",
+  "@appPlaceholder": {
+    "description": "Placeholder string for l10n tooling verification"
+  },
+  "navCalendar": "Calendar",
+  "navTrends": "Trends",
+  "navInfo": "Info",
+  "navSettings": "Settings"
+}
