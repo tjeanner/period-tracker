@@ -17,6 +17,7 @@ class _LogFABState extends ConsumerState<LogFAB>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _scale;
+  bool _pulseStarted = false;
 
   @override
   void initState() {
@@ -30,22 +31,25 @@ class _LogFABState extends ConsumerState<LogFAB>
       TweenSequenceItem(tween: Tween(begin: 1.08, end: 1.0), weight: 50),
     ]).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final hasSeenPulse =
-          ref.read(settingsProvider).asData?.value.hasSeenFabPulse ?? false;
-      final reduceMotion = MediaQuery.of(context).disableAnimations;
-      if (!hasSeenPulse) {
-        if (!reduceMotion) {
-          _controller.forward().then((_) {
-            if (!mounted) return;
-            ref.read(settingsProvider.notifier).markFabPulseSeen();
-          });
-        } else {
-          ref.read(settingsProvider.notifier).markFabPulseSeen();
-        }
-      }
-    });
+    // Handles case where settings are already resolved at mount time
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeStartPulse());
+  }
+
+  void _maybeStartPulse() {
+    if (_pulseStarted || !mounted) return;
+    final settings = ref.read(settingsProvider);
+    if (!settings.hasValue) return; // still loading — ref.listen will retry
+    if (settings.requireValue.hasSeenFabPulse) return; // already seen
+    _pulseStarted = true;
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    if (!reduceMotion) {
+      _controller.forward().then((_) {
+        if (!mounted) return;
+        ref.read(settingsProvider.notifier).markFabPulseSeen();
+      });
+    } else {
+      ref.read(settingsProvider.notifier).markFabPulseSeen();
+    }
   }
 
   @override
@@ -58,6 +62,9 @@ class _LogFABState extends ConsumerState<LogFAB>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
+
+    // Retry pulse each time settings state changes (loading → data)
+    ref.listen(settingsProvider, (prev, next) => _maybeStartPulse());
 
     return Semantics(
       button: true,

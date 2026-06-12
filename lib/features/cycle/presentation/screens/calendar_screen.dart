@@ -25,41 +25,16 @@ class _DisplayedMonth extends _$DisplayedMonth {
   void next() => state = DateTime(state.year, state.month + 1);
 }
 
-class CalendarScreen extends ConsumerStatefulWidget {
+class CalendarScreen extends ConsumerWidget {
   const CalendarScreen({super.key});
 
-  @override
-  ConsumerState<CalendarScreen> createState() => _CalendarScreenState();
-}
-
-class _CalendarScreenState extends ConsumerState<CalendarScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _sheetAnimController;
-
-  @override
-  void initState() {
-    super.initState();
-    _sheetAnimController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    );
-  }
-
-  @override
-  void dispose() {
-    _sheetAnimController.dispose();
-    super.dispose();
-  }
-
   void _openDayDetailSheet(BuildContext context, DateTime date) {
-    _sheetAnimController.reset();
     final container = ProviderScope.containerOf(context);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       isDismissible: true,
       enableDrag: true,
-      transitionAnimationController: _sheetAnimController,
       builder: (_) => UncontrolledProviderScope(
         container: container,
         child: DayDetailSheet(date: date),
@@ -68,7 +43,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final cyclesAsync = ref.watch(cycleProvider);
     final displayedMonth = ref.watch(_displayedMonthProvider);
 

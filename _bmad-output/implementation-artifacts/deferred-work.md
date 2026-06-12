@@ -70,6 +70,10 @@
 - **Sheet dismiss animation not configured to 200ms ease-in** — AC 10 specifies 200ms ease-in dismiss; `showModalBottomSheet` uses Material default. Address as visual polish in Story 2.3 or 2.4.
 - **`drift_schemas/drift_schema_v1.json` migration sequencing** — dev record lists file as created; cannot verify from diff alone that schema was exported before Dart code was modified. Enforce via a pre-commit hook or CI step.
 
+## Deferred from: code review of 2-1-log-period-start-cycle-stack-and-calendar-foundation Pass 3 (2026-06-12)
+
+- **Sheet animation timing (300ms open ease-out / 200ms dismiss ease-in)** — `transitionAnimationController` avec un `AnimationController` partagé dans `CalendarScreen` introduit des bugs de cycle de vie (double-dispose si navigation pendant que la sheet est ouverte, crash sur double-tap, reverseDuration non respecté). Implémenter correctement en Story 2.4 (month navigation & animations) avec un contrôleur por-sheet ou une approche `RouteTransitionsBuilder`.
+
 ## Deferred from: code review of 2-1-log-period-start-cycle-stack-and-calendar-foundation Pass 2 (2026-06-12)
 
 - **Two simultaneous sheets bypass duplicate-save guard** — double tap FAB+cell (or two cells) insère deux cycles avec le même startDate avant que le guard async ne bloque le second; aucune contrainte UNIQUE en DB. Fix propre = contrainte DB ou mutex screen-level; déférer à Story 2.3 (contraintes DB).

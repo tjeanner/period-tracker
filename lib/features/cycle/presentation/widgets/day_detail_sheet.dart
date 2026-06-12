@@ -39,15 +39,15 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
         endDate: null,
       );
       await ref.read(cycleProvider.notifier).saveCycle(cycle);
+      // saveCycle rethrows on failure — only reached on success
       if (!mounted) return;
-      if (ref.read(cycleProvider).hasError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).saveError)),
-        );
-        return;
-      }
       await AppHaptics.mediumImpact();
       if (mounted) Navigator.of(context).pop();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).saveError)),
+      );
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }

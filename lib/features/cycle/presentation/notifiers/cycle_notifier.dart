@@ -31,6 +31,8 @@ class CycleNotifier extends _$CycleNotifier {
       await ref.read(saveCycleUseCaseProvider).execute(cycle);
     } catch (e, st) {
       state = AsyncValue.error(e, st);
+      ref.invalidateSelf(); // recover calendar stream
+      rethrow; // let caller handle error display
     }
   }
 }
