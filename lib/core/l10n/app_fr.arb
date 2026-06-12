@@ -23,5 +23,12 @@
   "menstruationPhaseLabel": "Menstruation",
   "noDataLogged": "Aucune donnée enregistrée",
   "saveError": "Une erreur s'est produite. Veuillez réessayer.",
-  "loadError": "Impossible de charger le calendrier. Veuillez redémarrer l'application."
+  "loadError": "Impossible de charger le calendrier. Veuillez redémarrer l'application.",
+  "periodEnd": "Fin des règles",
+  "periodEndDisabledHint": "Commencez par définir un début de règles",
+  "bleedingSpotting": "Spotting",
+  "bleedingLight": "Légères",
+  "bleedingMedium": "Moyennes",
+  "bleedingHeavy": "Abondantes",
+  "endDateBeforeStartError": "La date de fin doit être identique ou postérieure à la date de début."
 }

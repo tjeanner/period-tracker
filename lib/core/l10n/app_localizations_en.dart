@@ -85,4 +85,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get loadError =>
       'Could not load calendar data. Please restart the app.';
+
+  @override
+  String get periodEnd => 'Period end';
+
+  @override
+  String get periodEndDisabledHint => 'Set a period start first';
+
+  @override
+  String get bleedingSpotting => 'Spotting';
+
+  @override
+  String get bleedingLight => 'Light';
+
+  @override
+  String get bleedingMedium => 'Medium';
+
+  @override
+  String get bleedingHeavy => 'Heavy';
+
+  @override
+  String get endDateBeforeStartError =>
+      'End date must be on or after start date.';
 }

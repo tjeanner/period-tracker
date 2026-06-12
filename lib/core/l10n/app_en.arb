@@ -29,5 +29,12 @@
   "menstruationPhaseLabel": "Menstruation",
   "noDataLogged": "No data logged",
   "saveError": "An error occurred. Please try again.",
-  "loadError": "Could not load calendar data. Please restart the app."
+  "loadError": "Could not load calendar data. Please restart the app.",
+  "periodEnd": "Period end",
+  "periodEndDisabledHint": "Set a period start first",
+  "bleedingSpotting": "Spotting",
+  "bleedingLight": "Light",
+  "bleedingMedium": "Medium",
+  "bleedingHeavy": "Heavy",
+  "endDateBeforeStartError": "End date must be on or after start date."
 }

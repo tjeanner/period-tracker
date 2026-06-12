@@ -13,8 +13,8 @@ class CycleDao extends DatabaseAccessor<AppDatabase> with _$CycleDaoMixin {
   Future<int> insertCycle(CyclesCompanion companion) =>
       into(cycles).insert(companion);
 
-  Future<bool> updateCycle(CyclesCompanion companion) =>
-      update(cycles).replace(companion);
+  Future<int> updateCycle(int id, CyclesCompanion fields) =>
+      (update(cycles)..where((t) => t.id.equals(id))).write(fields);
 
   Future<int> deleteCycle(int id) =>
       (delete(cycles)..where((t) => t.id.equals(id))).go();

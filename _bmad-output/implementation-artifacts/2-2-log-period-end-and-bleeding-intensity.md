@@ -4,7 +4,7 @@ baseline_commit: 5c2e553
 
 # Story 2.2: Log Period End & Bleeding Intensity
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -28,52 +28,52 @@ so that I have a complete cycle record that enables accurate predictions.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Extend Cycle entity (AC: #3, #8)
-  - [ ] UPDATE `lib/features/cycle/domain/entities/cycle.dart` — add `bleedingIntensity: BleedingIntensity?` field; import `bleeding_intensity.dart`; update `copyWith()`, `==`, `hashCode`
+- [x] Task 1: Extend Cycle entity (AC: #3, #8)
+  - [x] UPDATE `lib/features/cycle/domain/entities/cycle.dart` — add `bleedingIntensity: BleedingIntensity?` field; import `bleeding_intensity.dart`; update `copyWith()`, `==`, `hashCode`
 
-- [ ] Task 2: Create UpdateCycleUseCase (AC: #4)
-  - [ ] CREATE `lib/features/cycle/domain/use_cases/update_cycle_use_case.dart` — `UpdateCycleUseCase.execute(Cycle)` → `_repo.updateCycle(cycle)`
+- [x] Task 2: Create UpdateCycleUseCase (AC: #4)
+  - [x] CREATE `lib/features/cycle/domain/use_cases/update_cycle_use_case.dart` — `UpdateCycleUseCase.execute(Cycle)` → `_repo.updateCycle(cycle)`
 
-- [ ] Task 3: Extend data layer — mapper, DAO, repository (AC: #4, #8)
-  - [ ] UPDATE `lib/features/cycle/data/mappers/cycle_mapper.dart`:
+- [x] Task 3: Extend data layer — mapper, DAO, repository (AC: #4, #8)
+  - [x] UPDATE `lib/features/cycle/data/mappers/cycle_mapper.dart`:
     - `toDomain()`: map `data.bleedingIntensity` TEXT → `BleedingIntensity.values.byName()` (nullable)
     - `toInsertCompanion()`: add `bleedingIntensity: Value(cycle.bleedingIntensity?.name)`
     - ADD `toUpdateFields(Cycle)` → `CyclesCompanion` with `endDate`, `bleedingIntensity`, `updatedAt` (partial update — no `createdAt`)
-  - [ ] UPDATE `lib/features/cycle/data/datasources/cycle_dao.dart`:
+  - [x] UPDATE `lib/features/cycle/data/datasources/cycle_dao.dart`:
     - Change `updateCycle()` from `replace()` to `write()` approach (see Dev Notes — preserves `created_at`)
-  - [ ] UPDATE `lib/features/cycle/data/repositories/cycle_repository_impl.dart`:
+  - [x] UPDATE `lib/features/cycle/data/repositories/cycle_repository_impl.dart`:
     - Implement `updateCycle(Cycle cycle)` using `_dao.updateCycle(cycle.id, CycleMapper.toUpdateFields(cycle))`
     - Remove `UnimplementedError`; add `try/catch → DatabaseException`
 
-- [ ] Task 4: Extend Riverpod providers (AC: #4)
-  - [ ] UPDATE `lib/features/cycle/presentation/notifiers/cycle_notifier.dart`:
+- [x] Task 4: Extend Riverpod providers (AC: #4)
+  - [x] UPDATE `lib/features/cycle/presentation/notifiers/cycle_notifier.dart`:
     - Add `updateCycleUseCaseProvider`
     - Add `updateCycle(Cycle cycle)` action to `CycleNotifier` (same error pattern as `saveCycle`)
-  - [ ] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_notifier.g.dart`
+  - [x] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_notifier.g.dart`
 
-- [ ] Task 5: Extend DayDetailSheet (AC: #1–#7)
-  - [ ] Add import: `import '../../domain/entities/bleeding_intensity.dart';` to `day_detail_sheet.dart`
-  - [ ] Fix `_dateOnly` to use `.toLocal()`: `DateTime(dt.toLocal().year, dt.toLocal().month, dt.toLocal().day)` — matches `CalendarCell._dateOnly` (see Dev Notes — timezone critical)
-  - [ ] Add local state: `_periodEndSelected`, `_bleedingIntensity`, `_existingCycle`, `_initialized`, `_showEndDateError`
-  - [ ] Add `_initFromCycles(List<Cycle>)` — pre-populates from existing cycle for the cell date
-  - [ ] Add `_PeriodEndToggle` widget (disabled + hint text when period start not active)
-  - [ ] Add `_BleedingIntensityRow` widget (4 pill chips, visible when `_periodStartSelected`)
-  - [ ] Add `_showEndDateError` inline message (below intensity row; `AppColors.error` text)
-  - [ ] Update `_save()`: new vs existing cycle flow, UpdateCycleUseCase, validation, correct haptic
+- [x] Task 5: Extend DayDetailSheet (AC: #1–#7)
+  - [x] Add import: `import '../../domain/entities/bleeding_intensity.dart';` to `day_detail_sheet.dart`
+  - [x] Fix `_dateOnly` to use `.toLocal()`: `DateTime(dt.toLocal().year, dt.toLocal().month, dt.toLocal().day)` — matches `CalendarCell._dateOnly` (see Dev Notes — timezone critical)
+  - [x] Add local state: `_periodEndSelected`, `_bleedingIntensity`, `_existingCycle`, `_initialized`, `_showEndDateError`
+  - [x] Add `_initFromCycles(List<Cycle>)` — pre-populates from existing cycle for the cell date
+  - [x] Add `_PeriodEndToggle` widget (disabled + hint text when period start not active)
+  - [x] Add `_BleedingIntensityRow` widget (4 pill chips, visible when `_periodStartSelected`)
+  - [x] Add `_showEndDateError` inline message (below intensity row; `AppColors.error` text)
+  - [x] Update `_save()`: new vs existing cycle flow, UpdateCycleUseCase, validation, correct haptic
 
-- [ ] Task 6: Extend CalendarCell (AC: #9)
-  - [ ] Replace `_isInCycle` + `_bleedingIntensityForDate` with single `_cycleForDate(DateTime) → Cycle?` (see Dev Notes — single-pass consolidation)
-  - [ ] Add bleeding intensity dot via `Stack` — dot positioned bottom-center; dot size varies by intensity
-  - [ ] Update semantic label to include bleeding detail
+- [x] Task 6: Extend CalendarCell (AC: #9)
+  - [x] Replace `_isInCycle` + `_bleedingIntensityForDate` with single `_cycleForDate(DateTime) → Cycle?` (see Dev Notes — single-pass consolidation)
+  - [x] Add bleeding intensity dot via `Stack` — dot positioned bottom-center; dot size varies by intensity
+  - [x] Update semantic label to include bleeding detail
 
-- [ ] Task 7: Localisation (AC: #10)
-  - [ ] Add new strings to `lib/core/l10n/app_en.arb`
-  - [ ] Add new strings to `lib/core/l10n/app_fr.arb`
-  - [ ] Run `flutter gen-l10n` and confirm zero errors
+- [x] Task 7: Localisation (AC: #10)
+  - [x] Add new strings to `lib/core/l10n/app_en.arb`
+  - [x] Add new strings to `lib/core/l10n/app_fr.arb`
+  - [x] Run `flutter gen-l10n` and confirm zero errors
 
-- [ ] Task 8: Tests (AC: #11)
-  - [ ] CREATE `test/features/cycle/domain/use_cases/update_cycle_use_case_test.dart`
-  - [ ] Run `flutter test` — confirm all pass (currently 32 tests)
+- [x] Task 8: Tests (AC: #11)
+  - [x] CREATE `test/features/cycle/domain/use_cases/update_cycle_use_case_test.dart`
+  - [x] Run `flutter test` — confirm all pass (currently 32 tests)
 
 ## Dev Notes
 
@@ -902,12 +902,28 @@ claude-sonnet-4-6
 - Story 2.2 context created by create-story workflow. Exhaustive analysis of Story 2.1 implementation, current code, UX design, and architecture complete.
 - Key risks documented: DAO `replace()` → `write()` change (preserves `created_at`); `isFirstComplete` calculated pre-save; `ref.listen` fallback in `build()` for async cycle initialization; deselect behavior on intensity chips.
 - Story 2.1 deferred items now actionable: `bleedingIntensity` mapping and `updateCycle` implementation.
+- Implementation: All 8 tasks completed in sequence. `UpdateCycleUseCase` created (pure domain). `CycleMapper.toUpdateFields()` added for partial Drift writes. `CycleDAO.updateCycle()` changed from `replace()` to `write()` to preserve `created_at`. `CycleNotifier.updateCycle()` added with same error pattern as `saveCycle`. `DayDetailSheet` fully rewritten with create/update dual mode, `_PeriodEndToggle`, `_BleedingIntensityRow` pill chips, end-date validation, and correct haptic logic. `CalendarCell` consolidated to single `_cycleForDate()` pass and adds intensity dot via `Stack`. L10n: 5 new strings per locale. Lint fix: `UpdateCycleUseCase` uses initializing formal `this._repo` per project lint rules. 33/33 tests pass; `flutter analyze` zero errors.
 
 ### File List
 
-_(to be filled in by dev agent)_
+- `lib/features/cycle/domain/entities/cycle.dart` (modified)
+- `lib/features/cycle/domain/use_cases/update_cycle_use_case.dart` (created)
+- `lib/features/cycle/data/mappers/cycle_mapper.dart` (modified)
+- `lib/features/cycle/data/datasources/cycle_dao.dart` (modified)
+- `lib/features/cycle/data/repositories/cycle_repository_impl.dart` (modified)
+- `lib/features/cycle/presentation/notifiers/cycle_notifier.dart` (modified)
+- `lib/features/cycle/presentation/notifiers/cycle_notifier.g.dart` (regenerated)
+- `lib/features/cycle/presentation/widgets/day_detail_sheet.dart` (modified)
+- `lib/features/cycle/presentation/widgets/calendar_cell.dart` (modified)
+- `lib/core/l10n/app_en.arb` (modified)
+- `lib/core/l10n/app_fr.arb` (modified)
+- `lib/core/l10n/app_localizations.dart` (regenerated)
+- `lib/core/l10n/app_localizations_en.dart` (regenerated)
+- `lib/core/l10n/app_localizations_fr.dart` (regenerated)
+- `test/features/cycle/domain/use_cases/update_cycle_use_case_test.dart` (created)
 
 ### Change Log
 
 - 2026-06-12: Story 2.2 created — comprehensive context engine analysis complete. Status → ready-for-dev.
 - 2026-06-12: Validation pass — 7 improvements applied: (C1) fixed `_dateOnly` missing `.toLocal()` in DayDetailSheet (timezone bug vs Drift UTC DateTimes); (C2) added `bleeding_intensity.dart` import to Task 5; (E1) consolidated CalendarCell `_isInCycle`+`_bleedingIntensityForDate` into single `_cycleForDate`; (E2) disabled Period Start toggle in Update mode; (E3) documented `isFirstComplete` race as acceptable; (O1) marked `_intensityLabel`/`_intensitySemanticLabel`/`_dotSize` static; (O2) added `_dateOnly` parity to Architecture Compliance Checklist.
+- 2026-06-12: Implementation complete — all 8 tasks implemented; 33/33 tests pass; flutter analyze zero errors. Status → review.

@@ -28,7 +28,11 @@ class CycleRepositoryImpl implements ICycleRepository {
 
   @override
   Future<void> updateCycle(Cycle cycle) async {
-    throw UnimplementedError('updateCycle');
+    try {
+      await _dao.updateCycle(cycle.id, CycleMapper.toUpdateFields(cycle));
+    } on Exception catch (e, st) {
+      throw DatabaseException(e.toString(), cause: e, stackTrace: st);
+    }
   }
 
   @override

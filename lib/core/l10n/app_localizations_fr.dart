@@ -86,4 +86,27 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get loadError =>
       'Impossible de charger le calendrier. Veuillez redémarrer l\'application.';
+
+  @override
+  String get periodEnd => 'Fin des règles';
+
+  @override
+  String get periodEndDisabledHint =>
+      'Commencez par définir un début de règles';
+
+  @override
+  String get bleedingSpotting => 'Spotting';
+
+  @override
+  String get bleedingLight => 'Légères';
+
+  @override
+  String get bleedingMedium => 'Moyennes';
+
+  @override
+  String get bleedingHeavy => 'Abondantes';
+
+  @override
+  String get endDateBeforeStartError =>
+      'La date de fin doit être identique ou postérieure à la date de début.';
 }

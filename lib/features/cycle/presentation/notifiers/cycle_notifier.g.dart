@@ -142,6 +142,54 @@ final class SaveCycleUseCaseProvider
 
 String _$saveCycleUseCaseHash() => r'71b58f585dace4440fab8a60971b245f80126f59';
 
+@ProviderFor(updateCycleUseCase)
+final updateCycleUseCaseProvider = UpdateCycleUseCaseProvider._();
+
+final class UpdateCycleUseCaseProvider
+    extends
+        $FunctionalProvider<
+          UpdateCycleUseCase,
+          UpdateCycleUseCase,
+          UpdateCycleUseCase
+        >
+    with $Provider<UpdateCycleUseCase> {
+  UpdateCycleUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'updateCycleUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$updateCycleUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<UpdateCycleUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  UpdateCycleUseCase create(Ref ref) {
+    return updateCycleUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UpdateCycleUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UpdateCycleUseCase>(value),
+    );
+  }
+}
+
+String _$updateCycleUseCaseHash() =>
+    r'c01b0e9b14d91b6aa453311c9028667ca26e8f70';
+
 @ProviderFor(CycleNotifier)
 final cycleProvider = CycleNotifierProvider._();
 
@@ -166,7 +214,7 @@ final class CycleNotifierProvider
   CycleNotifier create() => CycleNotifier();
 }
 
-String _$cycleNotifierHash() => r'dca89b2346807df43f3eecd6a9ddf8177a7c3edf';
+String _$cycleNotifierHash() => r'1a23c458a056e04ecc7de0a866b27f0004990a3c';
 
 abstract class _$CycleNotifier extends $StreamNotifier<List<Cycle>> {
   Stream<List<Cycle>> build();

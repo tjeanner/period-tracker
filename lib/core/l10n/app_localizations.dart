@@ -241,6 +241,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load calendar data. Please restart the app.'**
   String get loadError;
+
+  /// No description provided for @periodEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Period end'**
+  String get periodEnd;
+
+  /// No description provided for @periodEndDisabledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a period start first'**
+  String get periodEndDisabledHint;
+
+  /// No description provided for @bleedingSpotting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting'**
+  String get bleedingSpotting;
+
+  /// No description provided for @bleedingLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get bleedingLight;
+
+  /// No description provided for @bleedingMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get bleedingMedium;
+
+  /// No description provided for @bleedingHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get bleedingHeavy;
+
+  /// No description provided for @endDateBeforeStartError.
+  ///
+  /// In en, this message translates to:
+  /// **'End date must be on or after start date.'**
+  String get endDateBeforeStartError;
 }
 
 class _AppLocalizationsDelegate

@@ -41,7 +41,7 @@ final class _DisplayedMonthProvider
   }
 }
 
-String _$_displayedMonthHash() => r'9078dfcfc08ad5972a9ebb7d864eb13e39445500';
+String _$_displayedMonthHash() => r'68d984eb071f163dcfe8d2df0af5c2517474b90b';
 
 abstract class _$DisplayedMonth extends $Notifier<DateTime> {
   DateTime build();

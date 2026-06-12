@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../domain/entities/bleeding_intensity.dart';
 import '../../domain/entities/cycle.dart';
 
 class CalendarCell extends StatelessWidget {
@@ -20,14 +21,33 @@ class CalendarCell extends StatelessWidget {
   static DateTime _dateOnly(DateTime dt) =>
       DateTime(dt.toLocal().year, dt.toLocal().month, dt.toLocal().day);
 
-  bool _isInCycle(DateTime date) {
+  Cycle? _cycleForDate(DateTime date) {
     final d = _dateOnly(date);
     for (final cycle in cycles) {
       final start = _dateOnly(cycle.startDate);
       final end = _dateOnly(cycle.endDate ?? DateTime.now());
-      if (!d.isBefore(start) && !d.isAfter(end)) return true;
+      if (!d.isBefore(start) && !d.isAfter(end)) return cycle;
     }
-    return false;
+    return null;
+  }
+
+  static double _dotSize(BleedingIntensity intensity) => switch (intensity) {
+    BleedingIntensity.spotting => 4,
+    BleedingIntensity.light => 6,
+    BleedingIntensity.medium => 8,
+    BleedingIntensity.heavy => 10,
+  };
+
+  static String _intensitySemanticLabel(
+    BleedingIntensity intensity,
+    AppLocalizations l10n,
+  ) {
+    return switch (intensity) {
+      BleedingIntensity.spotting => l10n.bleedingSpotting,
+      BleedingIntensity.light => l10n.bleedingLight,
+      BleedingIntensity.medium => l10n.bleedingMedium,
+      BleedingIntensity.heavy => l10n.bleedingHeavy,
+    };
   }
 
   @override
@@ -39,7 +59,10 @@ class CalendarCell extends StatelessWidget {
     final today = _dateOnly(DateTime.now());
     final cellDate = _dateOnly(date);
     final isToday = cellDate == today;
-    final isInCycle = _isInCycle(date);
+
+    final cycleForDate = _cycleForDate(date);
+    final isInCycle = cycleForDate != null;
+    final bleedingIntensity = cycleForDate?.bleedingIntensity;
 
     Color bgColor;
     if (isInCycle) {
@@ -55,9 +78,13 @@ class CalendarCell extends StatelessWidget {
     final dayLabel = date.day.toString();
     final weekdayName = DateFormat('EEEE', locale).format(date);
     final monthDayName = DateFormat.MMMd(locale).format(date);
+    final bleedingDetail = bleedingIntensity != null
+        ? ', ${_intensitySemanticLabel(bleedingIntensity, l10n)}'
+        : '';
     final semanticLabel =
         '$weekdayName, $monthDayName — '
-        '${isInCycle ? l10n.menstruationPhaseLabel : l10n.noDataLogged}';
+        '${isInCycle ? l10n.menstruationPhaseLabel : l10n.noDataLogged}'
+        '$bleedingDetail';
 
     return Semantics(
       label: semanticLabel,
@@ -76,14 +103,32 @@ class CalendarCell extends StatelessWidget {
                   ? Border.all(color: colorScheme.primary, width: 2)
                   : null,
             ),
-            child: Center(
-              child: Text(
-                dayLabel,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: isToday ? colorScheme.primary : colorScheme.onSurface,
-                  fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Center(
+                  child: Text(
+                    dayLabel,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: isToday ? colorScheme.primary : colorScheme.onSurface,
+                      fontWeight:
+                          isToday ? FontWeight.bold : FontWeight.normal,
+                    ),
+                  ),
                 ),
-              ),
+                if (bleedingIntensity != null)
+                  Positioned(
+                    bottom: 3,
+                    child: Container(
+                      width: _dotSize(bleedingIntensity),
+                      height: _dotSize(bleedingIntensity),
+                      decoration: const BoxDecoration(
+                        color: AppColors.phaseMenstruation,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
