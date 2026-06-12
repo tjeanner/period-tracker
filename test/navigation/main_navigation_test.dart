@@ -38,7 +38,8 @@ void main() {
     testWidgets('renders 4 nav items, Calendar screen active by default',
         (tester) async {
       await tester.pumpWidget(buildTestApp());
-      await tester.pump();
+      await tester.pump(); // initial frame
+      await tester.pump(); // Drift stream emits first value (AsyncLoading → AsyncData)
 
       expect(find.text('Calendar'), findsOneWidget);
       expect(find.text('Trends'), findsOneWidget);
@@ -53,7 +54,8 @@ void main() {
 
     testWidgets('tapping Settings tab shows Settings screen', (tester) async {
       await tester.pumpWidget(buildTestApp());
-      await tester.pump();
+      await tester.pump(); // initial frame
+      await tester.pump(); // Drift stream emits first value (AsyncLoading → AsyncData)
 
       expect(find.text('Log today'), findsOneWidget);
 

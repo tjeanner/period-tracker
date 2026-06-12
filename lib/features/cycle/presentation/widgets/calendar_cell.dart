@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/cycle.dart';
 
@@ -15,7 +17,8 @@ class CalendarCell extends StatelessWidget {
   final List<Cycle> cycles;
   final VoidCallback onTap;
 
-  static DateTime _dateOnly(DateTime dt) => DateTime.utc(dt.year, dt.month, dt.day);
+  static DateTime _dateOnly(DateTime dt) =>
+      DateTime(dt.toLocal().year, dt.toLocal().month, dt.toLocal().day);
 
   bool _isInCycle(DateTime date) {
     final d = _dateOnly(date);
@@ -29,6 +32,8 @@ class CalendarCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final today = _dateOnly(DateTime.now());
@@ -48,9 +53,11 @@ class CalendarCell extends StatelessWidget {
     }
 
     final dayLabel = date.day.toString();
+    final weekdayName = DateFormat('EEEE', locale).format(date);
+    final monthDayName = DateFormat.MMMd(locale).format(date);
     final semanticLabel =
-        '${_weekdayName(date.weekday)}, ${_monthDayName(date)} — '
-        '${isInCycle ? 'Menstruation' : 'No data logged'}';
+        '$weekdayName, $monthDayName — '
+        '${isInCycle ? l10n.menstruationPhaseLabel : l10n.noDataLogged}';
 
     return Semantics(
       label: semanticLabel,
@@ -83,11 +90,4 @@ class CalendarCell extends StatelessWidget {
       ),
     );
   }
-
-  String _weekdayName(int weekday) {
-    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return names[(weekday - 1) % 7];
-  }
-
-  String _monthDayName(DateTime date) => '${date.month}/${date.day}';
 }

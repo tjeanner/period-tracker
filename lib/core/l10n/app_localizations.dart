@@ -217,6 +217,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get today;
+
+  /// No description provided for @menstruationPhaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Menstruation'**
+  String get menstruationPhaseLabel;
+
+  /// No description provided for @noDataLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'No data logged'**
+  String get noDataLogged;
+
+  /// No description provided for @saveError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred. Please try again.'**
+  String get saveError;
 }
 
 class _AppLocalizationsDelegate

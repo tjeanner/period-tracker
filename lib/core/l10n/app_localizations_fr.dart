@@ -73,4 +73,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get today => 'Aujourd\'hui';
+
+  @override
+  String get menstruationPhaseLabel => 'Menstruation';
+
+  @override
+  String get noDataLogged => 'Aucune donnée enregistrée';
+
+  @override
+  String get saveError => 'Une erreur s\'est produite. Veuillez réessayer.';
 }

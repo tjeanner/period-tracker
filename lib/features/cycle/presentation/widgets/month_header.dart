@@ -23,12 +23,10 @@ class MonthHeader extends StatelessWidget {
 
     return Row(
       children: [
-        Semantics(
-          label: l10n.previousMonth,
-          child: IconButton(
-            icon: const Icon(Icons.chevron_left),
-            onPressed: onPrevious,
-          ),
+        IconButton(
+          icon: const Icon(Icons.chevron_left),
+          tooltip: l10n.previousMonth,
+          onPressed: onPrevious,
         ),
         Expanded(
           child: Center(
@@ -38,12 +36,10 @@ class MonthHeader extends StatelessWidget {
             ),
           ),
         ),
-        Semantics(
-          label: l10n.nextMonth,
-          child: IconButton(
-            icon: const Icon(Icons.chevron_right),
-            onPressed: onNext,
-          ),
+        IconButton(
+          icon: const Icon(Icons.chevron_right),
+          tooltip: l10n.nextMonth,
+          onPressed: onNext,
         ),
       ],
     );

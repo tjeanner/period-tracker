@@ -21,16 +21,31 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
   bool _periodStartSelected = false;
   bool _isSaving = false;
 
+  static DateTime _dateOnly(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
+
   Future<void> _save() async {
     if (!_periodStartSelected || _isSaving) return;
     setState(() => _isSaving = true);
     try {
+      final cycles = ref.read(cycleProvider).asData?.value ?? [];
+      final targetDate = _dateOnly(widget.date);
+      if (cycles.any((c) => _dateOnly(c.startDate) == targetDate)) {
+        if (mounted) Navigator.of(context).pop();
+        return;
+      }
       final cycle = Cycle(
         id: 0,
         startDate: widget.date,
         endDate: null,
       );
       await ref.read(cycleProvider.notifier).saveCycle(cycle);
+      if (!mounted) return;
+      if (ref.read(cycleProvider).hasError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).saveError)),
+        );
+        return;
+      }
       await AppHaptics.mediumImpact();
       if (mounted) Navigator.of(context).pop();
     } finally {
@@ -103,7 +118,7 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
               width: double.infinity,
               height: 52,
               child: FilledButton(
-                onPressed: _isSaving ? null : _save,
+                onPressed: (_isSaving || !_periodStartSelected) ? null : _save,
                 style: FilledButton.styleFrom(
                   backgroundColor: colorScheme.primary,
                   disabledBackgroundColor: colorScheme.primary.withValues(alpha: 0.5),

@@ -12,7 +12,9 @@ class CycleRepositoryImpl implements ICycleRepository {
   Stream<List<Cycle>> watchCycles() {
     return _dao.watchCycles().map(
       (rows) => rows.map(CycleMapper.toDomain).toList(),
-    );
+    ).handleError((Object e, StackTrace st) {
+      throw DatabaseException(e.toString(), cause: e, stackTrace: st);
+    });
   }
 
   @override

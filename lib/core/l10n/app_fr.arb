@@ -19,5 +19,8 @@
   "save": "Enregistrer",
   "previousMonth": "Mois précédent",
   "nextMonth": "Mois suivant",
-  "today": "Aujourd'hui"
+  "today": "Aujourd'hui",
+  "menstruationPhaseLabel": "Menstruation",
+  "noDataLogged": "Aucune donnée enregistrée",
+  "saveError": "Une erreur s'est produite. Veuillez réessayer."
 }

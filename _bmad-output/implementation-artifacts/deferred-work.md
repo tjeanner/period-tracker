@@ -59,6 +59,17 @@
 - **`startupStateProvider` AsyncError path non testé** — Si `settingsProvider` émet `AsyncError` (corruption SharedPreferences), le fallback `onboarding` est le comportement attendu mais n'est pas couvert par un test. Pre-existing gap dans `startup_state_test.dart`.
 - **Test 200% scale — assertion `>= 52` triviale** — Le `SizedBox(height: 52)` contraint le bouton à exactement 52dp quelle que soit l'échelle ; l'assertion `greaterThanOrEqualTo(52)` est toujours vraie. La vraie garde est `tester.takeException()`. Adresser si un test de clipping visuel plus robuste est souhaité.
 
+## Deferred from: code review of 2-1-log-period-start-cycle-stack-and-calendar-foundation (2026-06-12)
+
+- **`bleedingIntensity` column and enums unused** — `BleedingIntensity`, `CyclePhase` enums + DB column exist but are not wired to the `Cycle` entity or mapper; spec-acknowledged deferral to Story 2.2.
+- **`updateCycle`/`deleteCycle` stub `UnimplementedError`** — repository methods intentionally unimplemented; wired in Story 2.3.
+- **`Cycle(id: 0)` update key ambiguity** — `id: 0` sentinel for new cycles may cause confusion when `updateCycle` is implemented; design the update companion constructor carefully in Story 2.3.
+- **`markFabPulseSeen` calls `SharedPreferences.getInstance()` directly** — pre-existing pattern from `markPrivacySeen()` in Story 1.5; breaks unit-test isolation. Refactor during a settings-layer cleanup story.
+- **`onUpgrade` silent no-op for unrecognized schema versions** — only handles `from==1 to==2`; future migrations may silently skip if version logic is not extended. Add an assertion or error for unrecognized upgrade paths in the next schema migration story.
+- **`deleteCycle` returns 0 silently for missing row** — DAO returns affected row count; caller cannot distinguish success from no-op. Return a typed result or throw `NotFoundException` in Story 2.3 implementation.
+- **Sheet dismiss animation not configured to 200ms ease-in** — AC 10 specifies 200ms ease-in dismiss; `showModalBottomSheet` uses Material default. Address as visual polish in Story 2.3 or 2.4.
+- **`drift_schemas/drift_schema_v1.json` migration sequencing** — dev record lists file as created; cannot verify from diff alone that schema was exported before Dart code was modified. Enforce via a pre-commit hook or CI step.
+
 ## Deferred from: code review of 1-5-first-launch-privacy-screen 3rd pass (2026-06-12)
 
 - **`local_auth ^3.0.0` bump majeur** — Aucun call site existant avant Story 5.2 (App Lock Setup). Vérifier l'API `LocalAuthentication.authenticate()` (signature modifiée dans 3.x) avant d'implémenter Story 5.2.

@@ -16,7 +16,10 @@ part 'calendar_screen.g.dart';
 @riverpod
 class _DisplayedMonth extends _$DisplayedMonth {
   @override
-  DateTime build() => DateTime(DateTime.now().year, DateTime.now().month);
+  DateTime build() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month);
+  }
   void previous() => state = DateTime(state.year, state.month - 1);
   void next() => state = DateTime(state.year, state.month + 1);
 }
@@ -70,8 +73,9 @@ class CalendarScreen extends ConsumerWidget {
                       onCellTap: (date) =>
                           _openDayDetailSheet(context, date),
                     ),
-                    error: (e, _) =>
-                        Center(child: Text(e.toString())),
+                    error: (_, st) => Center(
+                      child: Text(AppLocalizations.of(context).saveError),
+                    ),
                   ),
                 ),
               ],

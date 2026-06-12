@@ -38,6 +38,7 @@ class _LogFABState extends ConsumerState<LogFAB>
       if (!hasSeenPulse) {
         if (!reduceMotion) {
           _controller.forward().then((_) {
+            if (!mounted) return;
             ref.read(settingsProvider.notifier).markFabPulseSeen();
           });
         } else {

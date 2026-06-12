@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../domain/entities/cycle.dart';
 import 'calendar_cell.dart';
@@ -15,7 +16,8 @@ class CalendarGrid extends StatelessWidget {
   final DateTime displayedMonth;
   final void Function(DateTime) onCellTap;
 
-  static const _weekdayHeaders = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  // Jan 6 2025 is a Monday — reference date for generating localized weekday headers
+  static final _refMonday = DateTime(2025, 1, 6);
 
   List<DateTime?> _buildDays() {
     final firstDay = DateTime(displayedMonth.year, displayedMonth.month, 1);
@@ -34,12 +36,17 @@ class CalendarGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final weekdayHeaders = List.generate(
+      7,
+      (i) => DateFormat('EEEEE', locale).format(_refMonday.add(Duration(days: i))),
+    );
     final days = _buildDays();
 
     return Column(
       children: [
         Row(
-          children: _weekdayHeaders
+          children: weekdayHeaders
               .map(
                 (h) => Expanded(
                   child: Center(
