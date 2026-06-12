@@ -66,7 +66,7 @@ class CalendarCell extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           child: Container(
             margin: const EdgeInsets.all(1),
             decoration: BoxDecoration(

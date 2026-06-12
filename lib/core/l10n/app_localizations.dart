@@ -235,6 +235,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An error occurred. Please try again.'**
   String get saveError;
+
+  /// No description provided for @loadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load calendar data. Please restart the app.'**
+  String get loadError;
 }
 
 class _AppLocalizationsDelegate

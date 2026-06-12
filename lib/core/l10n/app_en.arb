@@ -28,5 +28,6 @@
   "today": "Today",
   "menstruationPhaseLabel": "Menstruation",
   "noDataLogged": "No data logged",
-  "saveError": "An error occurred. Please try again."
+  "saveError": "An error occurred. Please try again.",
+  "loadError": "Could not load calendar data. Please restart the app."
 }

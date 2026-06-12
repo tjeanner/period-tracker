@@ -33,7 +33,7 @@ class _LogFABState extends ConsumerState<LogFAB>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final hasSeenPulse =
-          ref.read(settingsProvider).asData?.value.hasSeenFabPulse ?? true;
+          ref.read(settingsProvider).asData?.value.hasSeenFabPulse ?? false;
       final reduceMotion = MediaQuery.of(context).disableAnimations;
       if (!hasSeenPulse) {
         if (!reduceMotion) {

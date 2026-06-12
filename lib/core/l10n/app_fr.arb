@@ -22,5 +22,6 @@
   "today": "Aujourd'hui",
   "menstruationPhaseLabel": "Menstruation",
   "noDataLogged": "Aucune donnée enregistrée",
-  "saveError": "Une erreur s'est produite. Veuillez réessayer."
+  "saveError": "Une erreur s'est produite. Veuillez réessayer.",
+  "loadError": "Impossible de charger le calendrier. Veuillez redémarrer l'application."
 }

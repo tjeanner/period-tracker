@@ -70,6 +70,12 @@
 - **Sheet dismiss animation not configured to 200ms ease-in** — AC 10 specifies 200ms ease-in dismiss; `showModalBottomSheet` uses Material default. Address as visual polish in Story 2.3 or 2.4.
 - **`drift_schemas/drift_schema_v1.json` migration sequencing** — dev record lists file as created; cannot verify from diff alone that schema was exported before Dart code was modified. Enforce via a pre-commit hook or CI step.
 
+## Deferred from: code review of 2-1-log-period-start-cycle-stack-and-calendar-foundation Pass 2 (2026-06-12)
+
+- **Two simultaneous sheets bypass duplicate-save guard** — double tap FAB+cell (or two cells) insère deux cycles avec le même startDate avant que le guard async ne bloque le second; aucune contrainte UNIQUE en DB. Fix propre = contrainte DB ou mutex screen-level; déférer à Story 2.3 (contraintes DB).
+- **FAB animation `then()` non exécuté sur force-kill** — `TickerFuture` est annulé lors du dispose OS; `markFabPulseSeen()` ne s'appelle pas; la pulse rejoue au prochain lancement jusqu'à complétion naturelle. Limitation Flutter lifecycle; impact UX mineur.
+- **Migration onUpgrade cumulative gap (v1→v3 path)** — structure actuelle ne gère que `from==1 to==2`; une future migration v3 depuis v1 sautera l'ajout de `bleedingIntensity`. Documenter un pattern cumulatif et tester les chemins multi-version lors de la prochaine story de schema.
+
 ## Deferred from: code review of 1-5-first-launch-privacy-screen 3rd pass (2026-06-12)
 
 - **`local_auth ^3.0.0` bump majeur** — Aucun call site existant avant Story 5.2 (App Lock Setup). Vérifier l'API `LocalAuthentication.authenticate()` (signature modifiée dans 3.x) avant d'implémenter Story 5.2.

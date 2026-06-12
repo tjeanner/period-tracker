@@ -82,4 +82,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saveError => 'Une erreur s\'est produite. Veuillez réessayer.';
+
+  @override
+  String get loadError =>
+      'Impossible de charger le calendrier. Veuillez redémarrer l\'application.';
 }

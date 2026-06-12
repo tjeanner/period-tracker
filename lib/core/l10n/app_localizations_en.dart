@@ -81,4 +81,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveError => 'An error occurred. Please try again.';
+
+  @override
+  String get loadError =>
+      'Could not load calendar data. Please restart the app.';
 }

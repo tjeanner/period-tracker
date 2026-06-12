@@ -20,20 +20,46 @@ class _DisplayedMonth extends _$DisplayedMonth {
     final now = DateTime.now();
     return DateTime(now.year, now.month);
   }
+
   void previous() => state = DateTime(state.year, state.month - 1);
   void next() => state = DateTime(state.year, state.month + 1);
 }
 
-class CalendarScreen extends ConsumerWidget {
+class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
 
+  @override
+  ConsumerState<CalendarScreen> createState() => _CalendarScreenState();
+}
+
+class _CalendarScreenState extends ConsumerState<CalendarScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _sheetAnimController;
+
+  @override
+  void initState() {
+    super.initState();
+    _sheetAnimController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
+  }
+
+  @override
+  void dispose() {
+    _sheetAnimController.dispose();
+    super.dispose();
+  }
+
   void _openDayDetailSheet(BuildContext context, DateTime date) {
+    _sheetAnimController.reset();
     final container = ProviderScope.containerOf(context);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       isDismissible: true,
       enableDrag: true,
+      transitionAnimationController: _sheetAnimController,
       builder: (_) => UncontrolledProviderScope(
         container: container,
         child: DayDetailSheet(date: date),
@@ -42,7 +68,7 @@ class CalendarScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final cyclesAsync = ref.watch(cycleProvider);
     final displayedMonth = ref.watch(_displayedMonthProvider);
 
@@ -64,17 +90,16 @@ class CalendarScreen extends ConsumerWidget {
                     data: (cycles) => _CalendarBody(
                       cycles: cycles,
                       displayedMonth: displayedMonth,
-                      onCellTap: (date) =>
-                          _openDayDetailSheet(context, date),
+                      onCellTap: (date) => _openDayDetailSheet(context, date),
                     ),
                     loading: () => _CalendarBody(
                       cycles: const [],
                       displayedMonth: displayedMonth,
-                      onCellTap: (date) =>
-                          _openDayDetailSheet(context, date),
+                      onCellTap: (date) => _openDayDetailSheet(context, date),
+                      showEmptyState: false,
                     ),
-                    error: (_, st) => Center(
-                      child: Text(AppLocalizations.of(context).saveError),
+                    error: (e, s) => Center(
+                      child: Text(AppLocalizations.of(context).loadError),
                     ),
                   ),
                 ),
@@ -84,8 +109,7 @@ class CalendarScreen extends ConsumerWidget {
               bottom: 16,
               right: 16,
               child: LogFAB(
-                onTap: () =>
-                    _openDayDetailSheet(context, DateTime.now()),
+                onTap: () => _openDayDetailSheet(context, DateTime.now()),
               ),
             ),
           ],
@@ -100,11 +124,13 @@ class _CalendarBody extends StatelessWidget {
     required this.cycles,
     required this.displayedMonth,
     required this.onCellTap,
+    this.showEmptyState = true,
   });
 
   final List<Cycle> cycles;
   final DateTime displayedMonth;
   final void Function(DateTime) onCellTap;
+  final bool showEmptyState;
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +139,7 @@ class _CalendarBody extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
-          if (cycles.isEmpty)
+          if (cycles.isEmpty && showEmptyState)
             Padding(
               padding: const EdgeInsets.all(AppSpacing.sheetInternalPadding),
               child: Card(
