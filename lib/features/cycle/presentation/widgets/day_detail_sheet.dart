@@ -360,7 +360,7 @@ class _BleedingIntensityRow extends StatelessWidget {
         final isSelected = selected == intensity;
         final label = _intensityLabel(intensity, l10n);
         return Semantics(
-          label: '$label — ${isSelected ? 'selected' : 'not selected'}',
+          label: '$label — ${isSelected ? l10n.semanticsSelected : l10n.semanticsNotSelected}',
           button: true,
           child: isSelected
               ? FilledButton(

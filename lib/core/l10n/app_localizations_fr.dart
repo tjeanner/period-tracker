@@ -109,4 +109,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get endDateBeforeStartError =>
       'La date de fin doit être identique ou postérieure à la date de début.';
+
+  @override
+  String get semanticsSelected => 'sélectionné';
+
+  @override
+  String get semanticsNotSelected => 'non sélectionné';
 }

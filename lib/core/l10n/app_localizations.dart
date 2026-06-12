@@ -283,6 +283,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End date must be on or after start date.'**
   String get endDateBeforeStartError;
+
+  /// No description provided for @semanticsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'selected'**
+  String get semanticsSelected;
+
+  /// No description provided for @semanticsNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'not selected'**
+  String get semanticsNotSelected;
 }
 
 class _AppLocalizationsDelegate

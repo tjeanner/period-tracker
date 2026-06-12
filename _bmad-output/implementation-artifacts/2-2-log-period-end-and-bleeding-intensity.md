@@ -4,7 +4,7 @@ baseline_commit: 5c2e553
 
 # Story 2.2: Log Period End & Bleeding Intensity
 
-Status: review
+Status: done
 
 ## Story
 
@@ -924,8 +924,8 @@ claude-sonnet-4-6
 
 ### Review Findings
 
-- [ ] [Review][Patch] `BleedingIntensity.values.byName()` throws `ArgumentError` on unrecognised DB string — add defensive parse with fallback to null [`lib/features/cycle/data/mappers/cycle_mapper.dart:12`]
-- [ ] [Review][Patch] Semantic labels "selected"/"not selected" in `_BleedingIntensityRow` are hardcoded English — must be localised via ARB keys for FR locale [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart`]
+- [x] [Review][Patch] `BleedingIntensity.values.byName()` throws `ArgumentError` on unrecognised DB string — replaced with `.where().firstOrNull` defensive parse [`lib/features/cycle/data/mappers/cycle_mapper.dart:12`]
+- [x] [Review][Patch] Semantic labels "selected"/"not selected" in `_BleedingIntensityRow` are hardcoded English — replaced with `l10n.semanticsSelected`/`l10n.semanticsNotSelected` ARB keys (EN+FR) [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart`]
 - [x] [Review][Defer] `copyWith` cannot clear `endDate`/`bleedingIntensity` to null (null-sentinel limitation) [`lib/features/cycle/domain/entities/cycle.dart`] — deferred, pre-existing design choice; `_save()` correctly constructs `Cycle(...)` directly as documented workaround
 - [x] [Review][Defer] Open-cycle `DateTime.now()` boundary: midnight race condition in `_cycleForDate`/`_findCycleForDate` [`calendar_cell.dart`, `day_detail_sheet.dart`] — deferred, pre-existing pattern; trivial edge, correct for all practical cases
 - [x] [Review][Defer] `_existingCycle` stale after error recovery path: `_initialized = true` prevents re-init on subsequent stream emission [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart`] — deferred, low probability; close+reopen sheet self-heals
