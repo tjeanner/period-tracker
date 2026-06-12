@@ -31,6 +31,6 @@
   "bleedingMedium": "Moyennes",
   "bleedingHeavy": "Abondantes",
   "endDateBeforeStartError": "La date de fin doit être identique ou postérieure à la date de début.",
-  "semanticsSelected": "sélectionné",
-  "semanticsNotSelected": "non sélectionné"
+  "semanticsSelected": "sélectionnée",
+  "semanticsNotSelected": "non sélectionnée"
 }

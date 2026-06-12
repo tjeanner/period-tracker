@@ -116,7 +116,9 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
       }
 
       if (!mounted) return;
-      await (isFirstComplete ? AppHaptics.successPattern() : AppHaptics.mediumImpact());
+      if (_periodEndSelected) {
+        await (isFirstComplete ? AppHaptics.successPattern() : AppHaptics.mediumImpact());
+      }
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;

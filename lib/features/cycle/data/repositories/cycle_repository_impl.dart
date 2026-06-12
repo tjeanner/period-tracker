@@ -29,7 +29,10 @@ class CycleRepositoryImpl implements ICycleRepository {
   @override
   Future<void> updateCycle(Cycle cycle) async {
     try {
-      await _dao.updateCycle(cycle.id, CycleMapper.toUpdateFields(cycle));
+      final affected = await _dao.updateCycle(cycle.id, CycleMapper.toUpdateFields(cycle));
+      if (affected == 0) throw DatabaseException('Cycle not found: id=${cycle.id}');
+    } on DatabaseException {
+      rethrow;
     } on Exception catch (e, st) {
       throw DatabaseException(e.toString(), cause: e, stackTrace: st);
     }

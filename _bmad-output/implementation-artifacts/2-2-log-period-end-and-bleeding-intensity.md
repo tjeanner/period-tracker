@@ -5,6 +5,7 @@ baseline_commit: 5c2e553
 # Story 2.2: Log Period End & Bleeding Intensity
 
 Status: done
+<!-- 2nd review pass complete: 3 patches applied, 5 deferred -->
 
 ## Story
 
@@ -929,9 +930,9 @@ claude-sonnet-4-6
 - [x] [Review][Defer] `copyWith` cannot clear `endDate`/`bleedingIntensity` to null (null-sentinel limitation) [`lib/features/cycle/domain/entities/cycle.dart`] — deferred, pre-existing design choice; `_save()` correctly constructs `Cycle(...)` directly as documented workaround
 - [x] [Review][Defer] Open-cycle `DateTime.now()` boundary: midnight race condition in `_cycleForDate`/`_findCycleForDate` [`calendar_cell.dart`, `day_detail_sheet.dart`] — deferred, pre-existing pattern; trivial edge, correct for all practical cases
 - [x] [Review][Defer] `_existingCycle` stale after error recovery path: `_initialized = true` prevents re-init on subsequent stream emission [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart`] — deferred, low probability; close+reopen sheet self-heals
-- [ ] [Review][Patch] Haptics fire on partial saves (`_periodEndSelected = false`) — AC6 requires haptics only when saving a complete cycle; `mediumImpact()` currently fires on every save including period-start-only [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart:_save()`]
-- [ ] [Review][Patch] `updateCycle` silently succeeds when 0 DB rows are updated — `CycleRepositoryImpl` discards the `int` return from `_dao.updateCycle`; should throw `DatabaseException` when `affected == 0` [`lib/features/cycle/data/repositories/cycle_repository_impl.dart`]
-- [ ] [Review][Patch] French `semanticsNotSelected` uses masculine form ("non sélectionné") — intensity labels (Légères, Moyennes, Abondantes) are feminine; fix to "non sélectionnée" [`lib/core/l10n/app_fr.arb`]
+- [x] [Review][Patch] Haptics fire on partial saves (`_periodEndSelected = false`) — AC6 requires haptics only when saving a complete cycle; wrapped haptics call in `if (_periodEndSelected)` [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart:_save()`]
+- [x] [Review][Patch] `updateCycle` silently succeeds when 0 DB rows are updated — added `affected == 0` check → throws `DatabaseException('Cycle not found: id=...')` [`lib/features/cycle/data/repositories/cycle_repository_impl.dart`]
+- [x] [Review][Patch] French semantics gender agreement — `semanticsSelected`/`semanticsNotSelected` changed to feminine ("sélectionnée" / "non sélectionnée") to match feminine intensity labels [`lib/core/l10n/app_fr.arb`]
 - [x] [Review][Defer] `copyWith(bleedingIntensity: null)` cannot clear field — pre-existing design; `_save()` constructs `Cycle(...)` directly as workaround [`lib/features/cycle/domain/entities/cycle.dart`] — deferred
 - [x] [Review][Defer] End-date validation absent for new-cycle insert path — guard condition tied to `_existingCycle != null`; latent gap but cannot trigger with current UI (startDate == endDate == widget.date) [`day_detail_sheet.dart:_save()`] — deferred, low risk
 - [x] [Review][Defer] Init logic duplicated between `initState` and `_initFromCycles` — refactor concern, not a correctness bug [`day_detail_sheet.dart`] — deferred
