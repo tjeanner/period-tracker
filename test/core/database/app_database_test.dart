@@ -14,7 +14,7 @@ void main() {
   });
 
   test('Database opens successfully with correct schema version', () async {
-    expect(database.schemaVersion, 1);
+    expect(database.schemaVersion, 2);
   });
 
   test('cycles and symptoms tables exist in the database', () async {

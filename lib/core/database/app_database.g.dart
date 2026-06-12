@@ -3,7 +3,7 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
+class $CyclesTable extends Cycles with TableInfo<$CyclesTable, CycleData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -39,6 +39,18 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
         type: DriftSqlType.int,
         requiredDuringInsert: false,
       ).withConverter<DateTime?>($CyclesTable.$converterendDaten);
+  static const VerificationMeta _bleedingIntensityMeta = const VerificationMeta(
+    'bleedingIntensity',
+  );
+  @override
+  late final GeneratedColumn<String> bleedingIntensity =
+      GeneratedColumn<String>(
+        'bleeding_intensity',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   @override
   late final GeneratedColumnWithTypeConverter<DateTime, int> createdAt =
       GeneratedColumn<int>(
@@ -62,6 +74,7 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
     id,
     startDate,
     endDate,
+    bleedingIntensity,
     createdAt,
     updatedAt,
   ];
@@ -72,7 +85,7 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
   static const String $name = 'cycles';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Cycle> instance, {
+    Insertable<CycleData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -80,15 +93,24 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
+    if (data.containsKey('bleeding_intensity')) {
+      context.handle(
+        _bleedingIntensityMeta,
+        bleedingIntensity.isAcceptableOrUnknown(
+          data['bleeding_intensity']!,
+          _bleedingIntensityMeta,
+        ),
+      );
+    }
     return context;
   }
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Cycle map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CycleData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Cycle(
+    return CycleData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -104,6 +126,10 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
           DriftSqlType.int,
           data['${effectivePrefix}end_date'],
         ),
+      ),
+      bleedingIntensity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bleeding_intensity'],
       ),
       createdAt: $CyclesTable.$convertercreatedAt.fromSql(
         attachedDatabase.typeMapping.read(
@@ -137,16 +163,18 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, Cycle> {
       const DateTimeAsIntConverter();
 }
 
-class Cycle extends DataClass implements Insertable<Cycle> {
+class CycleData extends DataClass implements Insertable<CycleData> {
   final int id;
   final DateTime startDate;
   final DateTime? endDate;
+  final String? bleedingIntensity;
   final DateTime createdAt;
   final DateTime updatedAt;
-  const Cycle({
+  const CycleData({
     required this.id,
     required this.startDate,
     this.endDate,
+    this.bleedingIntensity,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -163,6 +191,9 @@ class Cycle extends DataClass implements Insertable<Cycle> {
       map['end_date'] = Variable<int>(
         $CyclesTable.$converterendDaten.toSql(endDate),
       );
+    }
+    if (!nullToAbsent || bleedingIntensity != null) {
+      map['bleeding_intensity'] = Variable<String>(bleedingIntensity);
     }
     {
       map['created_at'] = Variable<int>(
@@ -184,20 +215,26 @@ class Cycle extends DataClass implements Insertable<Cycle> {
       endDate: endDate == null && nullToAbsent
           ? const Value.absent()
           : Value(endDate),
+      bleedingIntensity: bleedingIntensity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bleedingIntensity),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
   }
 
-  factory Cycle.fromJson(
+  factory CycleData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Cycle(
+    return CycleData(
       id: serializer.fromJson<int>(json['id']),
       startDate: serializer.fromJson<DateTime>(json['startDate']),
       endDate: serializer.fromJson<DateTime?>(json['endDate']),
+      bleedingIntensity: serializer.fromJson<String?>(
+        json['bleedingIntensity'],
+      ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -209,29 +246,37 @@ class Cycle extends DataClass implements Insertable<Cycle> {
       'id': serializer.toJson<int>(id),
       'startDate': serializer.toJson<DateTime>(startDate),
       'endDate': serializer.toJson<DateTime?>(endDate),
+      'bleedingIntensity': serializer.toJson<String?>(bleedingIntensity),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
 
-  Cycle copyWith({
+  CycleData copyWith({
     int? id,
     DateTime? startDate,
     Value<DateTime?> endDate = const Value.absent(),
+    Value<String?> bleedingIntensity = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) => Cycle(
+  }) => CycleData(
     id: id ?? this.id,
     startDate: startDate ?? this.startDate,
     endDate: endDate.present ? endDate.value : this.endDate,
+    bleedingIntensity: bleedingIntensity.present
+        ? bleedingIntensity.value
+        : this.bleedingIntensity,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
-  Cycle copyWithCompanion(CyclesCompanion data) {
-    return Cycle(
+  CycleData copyWithCompanion(CyclesCompanion data) {
+    return CycleData(
       id: data.id.present ? data.id.value : this.id,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
       endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      bleedingIntensity: data.bleedingIntensity.present
+          ? data.bleedingIntensity.value
+          : this.bleedingIntensity,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -239,10 +284,11 @@ class Cycle extends DataClass implements Insertable<Cycle> {
 
   @override
   String toString() {
-    return (StringBuffer('Cycle(')
+    return (StringBuffer('CycleData(')
           ..write('id: $id, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
+          ..write('bleedingIntensity: $bleedingIntensity, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -250,28 +296,38 @@ class Cycle extends DataClass implements Insertable<Cycle> {
   }
 
   @override
-  int get hashCode => Object.hash(id, startDate, endDate, createdAt, updatedAt);
+  int get hashCode => Object.hash(
+    id,
+    startDate,
+    endDate,
+    bleedingIntensity,
+    createdAt,
+    updatedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Cycle &&
+      (other is CycleData &&
           other.id == this.id &&
           other.startDate == this.startDate &&
           other.endDate == this.endDate &&
+          other.bleedingIntensity == this.bleedingIntensity &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
 
-class CyclesCompanion extends UpdateCompanion<Cycle> {
+class CyclesCompanion extends UpdateCompanion<CycleData> {
   final Value<int> id;
   final Value<DateTime> startDate;
   final Value<DateTime?> endDate;
+  final Value<String?> bleedingIntensity;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const CyclesCompanion({
     this.id = const Value.absent(),
     this.startDate = const Value.absent(),
     this.endDate = const Value.absent(),
+    this.bleedingIntensity = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
@@ -279,15 +335,17 @@ class CyclesCompanion extends UpdateCompanion<Cycle> {
     this.id = const Value.absent(),
     required DateTime startDate,
     this.endDate = const Value.absent(),
+    this.bleedingIntensity = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
   }) : startDate = Value(startDate),
        createdAt = Value(createdAt),
        updatedAt = Value(updatedAt);
-  static Insertable<Cycle> custom({
+  static Insertable<CycleData> custom({
     Expression<int>? id,
     Expression<int>? startDate,
     Expression<int>? endDate,
+    Expression<String>? bleedingIntensity,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
   }) {
@@ -295,6 +353,7 @@ class CyclesCompanion extends UpdateCompanion<Cycle> {
       if (id != null) 'id': id,
       if (startDate != null) 'start_date': startDate,
       if (endDate != null) 'end_date': endDate,
+      if (bleedingIntensity != null) 'bleeding_intensity': bleedingIntensity,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
@@ -304,6 +363,7 @@ class CyclesCompanion extends UpdateCompanion<Cycle> {
     Value<int>? id,
     Value<DateTime>? startDate,
     Value<DateTime?>? endDate,
+    Value<String?>? bleedingIntensity,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
   }) {
@@ -311,6 +371,7 @@ class CyclesCompanion extends UpdateCompanion<Cycle> {
       id: id ?? this.id,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
+      bleedingIntensity: bleedingIntensity ?? this.bleedingIntensity,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -332,6 +393,9 @@ class CyclesCompanion extends UpdateCompanion<Cycle> {
         $CyclesTable.$converterendDaten.toSql(endDate.value),
       );
     }
+    if (bleedingIntensity.present) {
+      map['bleeding_intensity'] = Variable<String>(bleedingIntensity.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(
         $CyclesTable.$convertercreatedAt.toSql(createdAt.value),
@@ -351,6 +415,7 @@ class CyclesCompanion extends UpdateCompanion<Cycle> {
           ..write('id: $id, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
+          ..write('bleedingIntensity: $bleedingIntensity, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -755,6 +820,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $CyclesTable cycles = $CyclesTable(this);
   late final $SymptomsTable symptoms = $SymptomsTable(this);
+  late final CycleDao cycleDao = CycleDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -767,6 +833,7 @@ typedef $$CyclesTableCreateCompanionBuilder =
       Value<int> id,
       required DateTime startDate,
       Value<DateTime?> endDate,
+      Value<String?> bleedingIntensity,
       required DateTime createdAt,
       required DateTime updatedAt,
     });
@@ -775,6 +842,7 @@ typedef $$CyclesTableUpdateCompanionBuilder =
       Value<int> id,
       Value<DateTime> startDate,
       Value<DateTime?> endDate,
+      Value<String?> bleedingIntensity,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -804,6 +872,11 @@ class $$CyclesTableFilterComposer
         column: $table.endDate,
         builder: (column) => ColumnWithTypeConverterFilters(column),
       );
+
+  ColumnFilters<String> get bleedingIntensity => $composableBuilder(
+    column: $table.bleedingIntensity,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnWithTypeConverterFilters<DateTime, DateTime, int> get createdAt =>
       $composableBuilder(
@@ -842,6 +915,11 @@ class $$CyclesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get bleedingIntensity => $composableBuilder(
+    column: $table.bleedingIntensity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -871,6 +949,11 @@ class $$CyclesTableAnnotationComposer
   GeneratedColumnWithTypeConverter<DateTime?, int> get endDate =>
       $composableBuilder(column: $table.endDate, builder: (column) => column);
 
+  GeneratedColumn<String> get bleedingIntensity => $composableBuilder(
+    column: $table.bleedingIntensity,
+    builder: (column) => column,
+  );
+
   GeneratedColumnWithTypeConverter<DateTime, int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
@@ -883,14 +966,14 @@ class $$CyclesTableTableManager
         RootTableManager<
           _$AppDatabase,
           $CyclesTable,
-          Cycle,
+          CycleData,
           $$CyclesTableFilterComposer,
           $$CyclesTableOrderingComposer,
           $$CyclesTableAnnotationComposer,
           $$CyclesTableCreateCompanionBuilder,
           $$CyclesTableUpdateCompanionBuilder,
-          (Cycle, BaseReferences<_$AppDatabase, $CyclesTable, Cycle>),
-          Cycle,
+          (CycleData, BaseReferences<_$AppDatabase, $CyclesTable, CycleData>),
+          CycleData,
           PrefetchHooks Function()
         > {
   $$CyclesTableTableManager(_$AppDatabase db, $CyclesTable table)
@@ -909,12 +992,14 @@ class $$CyclesTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<DateTime> startDate = const Value.absent(),
                 Value<DateTime?> endDate = const Value.absent(),
+                Value<String?> bleedingIntensity = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => CyclesCompanion(
                 id: id,
                 startDate: startDate,
                 endDate: endDate,
+                bleedingIntensity: bleedingIntensity,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -923,12 +1008,14 @@ class $$CyclesTableTableManager
                 Value<int> id = const Value.absent(),
                 required DateTime startDate,
                 Value<DateTime?> endDate = const Value.absent(),
+                Value<String?> bleedingIntensity = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
               }) => CyclesCompanion.insert(
                 id: id,
                 startDate: startDate,
                 endDate: endDate,
+                bleedingIntensity: bleedingIntensity,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -944,14 +1031,14 @@ typedef $$CyclesTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $CyclesTable,
-      Cycle,
+      CycleData,
       $$CyclesTableFilterComposer,
       $$CyclesTableOrderingComposer,
       $$CyclesTableAnnotationComposer,
       $$CyclesTableCreateCompanionBuilder,
       $$CyclesTableUpdateCompanionBuilder,
-      (Cycle, BaseReferences<_$AppDatabase, $CyclesTable, Cycle>),
-      Cycle,
+      (CycleData, BaseReferences<_$AppDatabase, $CyclesTable, CycleData>),
+      CycleData,
       PrefetchHooks Function()
     >;
 typedef $$SymptomsTableCreateCompanionBuilder =

@@ -169,6 +169,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Period Tracker is not a medical device and must not be relied upon as a method of contraception.'**
   String get privacyDisclaimer;
+
+  /// No description provided for @logToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Log today'**
+  String get logToday;
+
+  /// No description provided for @logFirstPeriodPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first period to get started.'**
+  String get logFirstPeriodPrompt;
+
+  /// No description provided for @cycleSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get cycleSection;
+
+  /// No description provided for @periodStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Period start'**
+  String get periodStart;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
 }
 
 class _AppLocalizationsDelegate

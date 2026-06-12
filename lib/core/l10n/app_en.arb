@@ -17,5 +17,13 @@
   "privacyBlock2": "The app has no internet permission. Your data cannot be transmitted, by design.",
   "privacyBlock3": "No account, no email, no sign-up. Nothing is collected.",
   "privacyBlock4": "Your data is encrypted on-device using your device's secure storage.",
-  "privacyDisclaimer": "Period Tracker is not a medical device and must not be relied upon as a method of contraception."
+  "privacyDisclaimer": "Period Tracker is not a medical device and must not be relied upon as a method of contraception.",
+  "logToday": "Log today",
+  "logFirstPeriodPrompt": "Log your first period to get started.",
+  "cycleSection": "Cycle",
+  "periodStart": "Period start",
+  "save": "Save",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "today": "Today"
 }

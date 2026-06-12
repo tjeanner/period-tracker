@@ -48,4 +48,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyDisclaimer =>
       'Period Tracker is not a medical device and must not be relied upon as a method of contraception.';
+
+  @override
+  String get logToday => 'Log today';
+
+  @override
+  String get logFirstPeriodPrompt => 'Log your first period to get started.';
+
+  @override
+  String get cycleSection => 'Cycle';
+
+  @override
+  String get periodStart => 'Period start';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get today => 'Today';
 }

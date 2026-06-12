@@ -1,0 +1,187 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'cycle_notifier.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(_cycleDao)
+final _cycleDaoProvider = _CycleDaoProvider._();
+
+final class _CycleDaoProvider
+    extends $FunctionalProvider<CycleDao, CycleDao, CycleDao>
+    with $Provider<CycleDao> {
+  _CycleDaoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'_cycleDaoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$_cycleDaoHash();
+
+  @$internal
+  @override
+  $ProviderElement<CycleDao> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  CycleDao create(Ref ref) {
+    return _cycleDao(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CycleDao value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CycleDao>(value),
+    );
+  }
+}
+
+String _$_cycleDaoHash() => r'514e868f785543d141cbb504b533c411edcd1b75';
+
+@ProviderFor(cycleRepository)
+final cycleRepositoryProvider = CycleRepositoryProvider._();
+
+final class CycleRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ICycleRepository,
+          ICycleRepository,
+          ICycleRepository
+        >
+    with $Provider<ICycleRepository> {
+  CycleRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cycleRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cycleRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ICycleRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ICycleRepository create(Ref ref) {
+    return cycleRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ICycleRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ICycleRepository>(value),
+    );
+  }
+}
+
+String _$cycleRepositoryHash() => r'7775757a4444f67bac3caa17f7ac17b9c093291b';
+
+@ProviderFor(saveCycleUseCase)
+final saveCycleUseCaseProvider = SaveCycleUseCaseProvider._();
+
+final class SaveCycleUseCaseProvider
+    extends
+        $FunctionalProvider<
+          SaveCycleUseCase,
+          SaveCycleUseCase,
+          SaveCycleUseCase
+        >
+    with $Provider<SaveCycleUseCase> {
+  SaveCycleUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'saveCycleUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$saveCycleUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<SaveCycleUseCase> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SaveCycleUseCase create(Ref ref) {
+    return saveCycleUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SaveCycleUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SaveCycleUseCase>(value),
+    );
+  }
+}
+
+String _$saveCycleUseCaseHash() => r'71b58f585dace4440fab8a60971b245f80126f59';
+
+@ProviderFor(CycleNotifier)
+final cycleProvider = CycleNotifierProvider._();
+
+final class CycleNotifierProvider
+    extends $StreamNotifierProvider<CycleNotifier, List<Cycle>> {
+  CycleNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cycleProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cycleNotifierHash();
+
+  @$internal
+  @override
+  CycleNotifier create() => CycleNotifier();
+}
+
+String _$cycleNotifierHash() => r'dca89b2346807df43f3eecd6a9ddf8177a7c3edf';
+
+abstract class _$CycleNotifier extends $StreamNotifier<List<Cycle>> {
+  Stream<List<Cycle>> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<List<Cycle>>, List<Cycle>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Cycle>>, List<Cycle>>,
+              AsyncValue<List<Cycle>>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

@@ -1,12 +1,135 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-class CalendarScreen extends StatelessWidget {
+import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../domain/entities/cycle.dart';
+import '../notifiers/cycle_notifier.dart';
+import '../widgets/calendar_grid.dart';
+import '../widgets/day_detail_sheet.dart';
+import '../widgets/log_fab.dart';
+import '../widgets/month_header.dart';
+
+part 'calendar_screen.g.dart';
+
+@riverpod
+class _DisplayedMonth extends _$DisplayedMonth {
+  @override
+  DateTime build() => DateTime(DateTime.now().year, DateTime.now().month);
+  void previous() => state = DateTime(state.year, state.month - 1);
+  void next() => state = DateTime(state.year, state.month + 1);
+}
+
+class CalendarScreen extends ConsumerWidget {
   const CalendarScreen({super.key});
+
+  void _openDayDetailSheet(BuildContext context, DateTime date) {
+    final container = ProviderScope.containerOf(context);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      enableDrag: true,
+      builder: (_) => UncontrolledProviderScope(
+        container: container,
+        child: DayDetailSheet(date: date),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cyclesAsync = ref.watch(cycleProvider);
+    final displayedMonth = ref.watch(_displayedMonthProvider);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                MonthHeader(
+                  displayedMonth: displayedMonth,
+                  onPrevious: () =>
+                      ref.read(_displayedMonthProvider.notifier).previous(),
+                  onNext: () =>
+                      ref.read(_displayedMonthProvider.notifier).next(),
+                ),
+                Expanded(
+                  child: cyclesAsync.when(
+                    data: (cycles) => _CalendarBody(
+                      cycles: cycles,
+                      displayedMonth: displayedMonth,
+                      onCellTap: (date) =>
+                          _openDayDetailSheet(context, date),
+                    ),
+                    loading: () => _CalendarBody(
+                      cycles: const [],
+                      displayedMonth: displayedMonth,
+                      onCellTap: (date) =>
+                          _openDayDetailSheet(context, date),
+                    ),
+                    error: (e, _) =>
+                        Center(child: Text(e.toString())),
+                  ),
+                ),
+              ],
+            ),
+            Positioned(
+              bottom: 16,
+              right: 16,
+              child: LogFAB(
+                onTap: () =>
+                    _openDayDetailSheet(context, DateTime.now()),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CalendarBody extends StatelessWidget {
+  const _CalendarBody({
+    required this.cycles,
+    required this.displayedMonth,
+    required this.onCellTap,
+  });
+
+  final List<Cycle> cycles;
+  final DateTime displayedMonth;
+  final void Function(DateTime) onCellTap;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Calendar Screen — placeholder')),
+    final l10n = AppLocalizations.of(context);
+
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          if (cycles.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.sheetInternalPadding),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.cardInternalPadding),
+                  child: Text(
+                    l10n.logFirstPeriodPrompt,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ),
+          CalendarGrid(
+            cycles: cycles,
+            displayedMonth: displayedMonth,
+            onCellTap: onCellTap,
+          ),
+        ],
+      ),
     );
   }
 }

@@ -11,5 +11,13 @@
   "privacyBlock2": "L'application n'a pas de permission internet. Vos données ne peuvent pas être transmises, par conception.",
   "privacyBlock3": "Aucun compte, aucun e-mail, aucune inscription. Rien n'est collecté.",
   "privacyBlock4": "Vos données sont chiffrées sur l'appareil grâce au stockage sécurisé de votre appareil.",
-  "privacyDisclaimer": "Suivi de cycle n'est pas un dispositif médical et ne doit pas être utilisé comme méthode de contraception."
+  "privacyDisclaimer": "Suivi de cycle n'est pas un dispositif médical et ne doit pas être utilisé comme méthode de contraception.",
+  "logToday": "Enregistrer aujourd'hui",
+  "logFirstPeriodPrompt": "Enregistrez vos premières règles pour commencer.",
+  "cycleSection": "Cycle",
+  "periodStart": "Début des règles",
+  "save": "Enregistrer",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
+  "today": "Aujourd'hui"
 }

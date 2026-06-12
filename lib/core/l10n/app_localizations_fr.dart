@@ -48,4 +48,29 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacyDisclaimer =>
       'Suivi de cycle n\'est pas un dispositif médical et ne doit pas être utilisé comme méthode de contraception.';
+
+  @override
+  String get logToday => 'Enregistrer aujourd\'hui';
+
+  @override
+  String get logFirstPeriodPrompt =>
+      'Enregistrez vos premières règles pour commencer.';
+
+  @override
+  String get cycleSection => 'Cycle';
+
+  @override
+  String get periodStart => 'Début des règles';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get previousMonth => 'Mois précédent';
+
+  @override
+  String get nextMonth => 'Mois suivant';
+
+  @override
+  String get today => 'Aujourd\'hui';
 }

@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../errors/app_exception.dart';
+import '../../features/cycle/data/datasources/cycle_dao.dart';
 
 part 'app_database.g.dart';
 
@@ -22,10 +23,12 @@ class DateTimeAsIntConverter extends TypeConverter<DateTime, int> {
   }
 }
 
+@DataClassName('CycleData')
 class Cycles extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get startDate => integer().map(const DateTimeAsIntConverter())();
   IntColumn get endDate => integer().map(const DateTimeAsIntConverter()).nullable()();
+  TextColumn get bleedingIntensity => text().nullable()();
   IntColumn get createdAt => integer().map(const DateTimeAsIntConverter())();
   IntColumn get updatedAt => integer().map(const DateTimeAsIntConverter())();
 }
@@ -39,7 +42,7 @@ class Symptoms extends Table {
   IntColumn get createdAt => integer().map(const DateTimeAsIntConverter())();
 }
 
-@DriftDatabase(tables: [Cycles, Symptoms])
+@DriftDatabase(tables: [Cycles, Symptoms], daos: [CycleDao])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
@@ -67,11 +70,17 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration {
     return MigrationStrategy(
+      onCreate: (m) => m.createAll(),
+      onUpgrade: (m, from, to) async {
+        if (from == 1 && to == 2) {
+          await m.addColumn(cycles, cycles.bleedingIntensity);
+        }
+      },
       beforeOpen: (details) async {
         // If opened with wrong key (keychain cleared, old DB file survived),
         // Drift throws on first query. Map DriftException → DatabaseException

@@ -4,7 +4,7 @@ baseline_commit: 4b75265
 
 # Story 2.1: Log Period Start — Cycle Stack & Calendar Foundation
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -31,54 +31,54 @@ So that I have a visual record of my cycle from day one.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Extend DB schema — add `bleeding_intensity` to `Cycles` + migration (AC: #4)
-  - [ ] Create `drift_schemas/` directory at project root
-  - [ ] Export current v1 schema: `dart run drift_dev schema dump lib/core/database/app_database.dart drift_schemas/drift_schema_v1.json`
-  - [ ] Add `TextColumn get bleedingIntensity => text().nullable()();` to `Cycles` class in `app_database.dart`
-  - [ ] Bump `schemaVersion` to `2`
-  - [ ] Add `MigrationStrategy` with `onUpgrade` step: `from(1).to(2)` → `m.addColumn(cycles, cycles.bleedingIntensity)`
-  - [ ] Update `test/core/database/app_database_test.dart`: change `expect(database.schemaVersion, 1)` → `2`
-  - [ ] Extend `AppDatabase` with `@DriftAccessor` DAO reference (see Dev Notes)
-  - [ ] Run `dart run build_runner build --delete-conflicting-outputs` and commit `app_database.g.dart`
+- [x] Task 1: Extend DB schema — add `bleeding_intensity` to `Cycles` + migration (AC: #4)
+  - [x] Create `drift_schemas/` directory at project root
+  - [x] Export current v1 schema: `dart run drift_dev schema dump lib/core/database/app_database.dart drift_schemas/drift_schema_v1.json`
+  - [x] Add `TextColumn get bleedingIntensity => text().nullable()();` to `Cycles` class in `app_database.dart`
+  - [x] Bump `schemaVersion` to `2`
+  - [x] Add `MigrationStrategy` with `onUpgrade` step: `from(1).to(2)` → `m.addColumn(cycles, cycles.bleedingIntensity)`
+  - [x] Update `test/core/database/app_database_test.dart`: change `expect(database.schemaVersion, 1)` → `2`
+  - [x] Extend `AppDatabase` with `@DriftAccessor` DAO reference (see Dev Notes)
+  - [x] Run `dart run build_runner build --delete-conflicting-outputs` and commit `app_database.g.dart`
 
-- [ ] Task 2: Build domain layer (AC: #1, #3)
-  - [ ] CREATE `lib/features/cycle/domain/entities/cycle.dart` — `Cycle` immutable class: `id`, `startDate`, `endDate?`
-  - [ ] CREATE `lib/features/cycle/domain/entities/cycle_phase.dart` — `CyclePhase` enum: menstruation/follicular/ovulation/luteal
-  - [ ] CREATE `lib/features/cycle/domain/entities/bleeding_intensity.dart` — `BleedingIntensity` enum: spotting/light/medium/heavy
-  - [ ] CREATE `lib/features/cycle/domain/repositories/i_cycle_repository.dart` — abstract interface with `watchCycles()`, `saveCycle()`, `updateCycle()`, `deleteCycle()` (stubs for 2.3)
-  - [ ] CREATE `lib/features/cycle/domain/use_cases/save_cycle_use_case.dart` — `SaveCycleUseCase.execute(Cycle)`
+- [x] Task 2: Build domain layer (AC: #1, #3)
+  - [x] CREATE `lib/features/cycle/domain/entities/cycle.dart` — `Cycle` immutable class: `id`, `startDate`, `endDate?`
+  - [x] CREATE `lib/features/cycle/domain/entities/cycle_phase.dart` — `CyclePhase` enum: menstruation/follicular/ovulation/luteal
+  - [x] CREATE `lib/features/cycle/domain/entities/bleeding_intensity.dart` — `BleedingIntensity` enum: spotting/light/medium/heavy
+  - [x] CREATE `lib/features/cycle/domain/repositories/i_cycle_repository.dart` — abstract interface with `watchCycles()`, `saveCycle()`, `updateCycle()`, `deleteCycle()` (stubs for 2.3)
+  - [x] CREATE `lib/features/cycle/domain/use_cases/save_cycle_use_case.dart` — `SaveCycleUseCase.execute(Cycle)`
 
-- [ ] Task 3: Build data layer (AC: #4, #9)
-  - [ ] CREATE `lib/features/cycle/data/datasources/cycle_dao.dart` — Drift DAO with `@DriftAccessor(tables: [Cycles])`
-  - [ ] CREATE `lib/features/cycle/data/mappers/cycle_mapper.dart` — `CycleMapper.toDomain()` / `toCompanion()`
-  - [ ] CREATE `lib/features/cycle/data/repositories/cycle_repository_impl.dart` — `CycleRepositoryImpl implements ICycleRepository`
-  - [ ] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_dao.g.dart`
+- [x] Task 3: Build data layer (AC: #4, #9)
+  - [x] CREATE `lib/features/cycle/data/datasources/cycle_dao.dart` — Drift DAO with `@DriftAccessor(tables: [Cycles])`
+  - [x] CREATE `lib/features/cycle/data/mappers/cycle_mapper.dart` — `CycleMapper.toDomain()` / `toCompanion()`
+  - [x] CREATE `lib/features/cycle/data/repositories/cycle_repository_impl.dart` — `CycleRepositoryImpl implements ICycleRepository`
+  - [x] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_dao.g.dart`
 
-- [ ] Task 4: Build Riverpod providers + notifier (AC: #2)
-  - [ ] CREATE `lib/features/cycle/presentation/notifiers/cycle_notifier.dart` — `CycleNotifier extends _$CycleNotifier` (`StreamNotifier<List<Cycle>>`), `saveCycle()` action, `cycleRepositoryProvider` and `saveCycleUseCaseProvider`
-  - [ ] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_notifier.g.dart`
+- [x] Task 4: Build Riverpod providers + notifier (AC: #2)
+  - [x] CREATE `lib/features/cycle/presentation/notifiers/cycle_notifier.dart` — `CycleNotifier extends _$CycleNotifier` (`StreamNotifier<List<Cycle>>`), `saveCycle()` action, `cycleRepositoryProvider` and `saveCycleUseCaseProvider`
+  - [x] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_notifier.g.dart`
 
-- [ ] Task 5: Extend AppSettings for FAB pulse tracking (AC: #5)
-  - [ ] UPDATE `lib/features/settings/domain/entities/app_settings.dart` — add `hasSeenFabPulse: bool`
-  - [ ] UPDATE `lib/features/settings/presentation/notifiers/settings_notifier.dart` — read `hasSeenFabPulse` from SharedPreferences; add `markFabPulseSeen()` method
-  - [ ] Run `dart run build_runner build --delete-conflicting-outputs` (settings_notifier.g.dart already exists — regenerate after any changes)
+- [x] Task 5: Extend AppSettings for FAB pulse tracking (AC: #5)
+  - [x] UPDATE `lib/features/settings/domain/entities/app_settings.dart` — add `hasSeenFabPulse: bool`
+  - [x] UPDATE `lib/features/settings/presentation/notifiers/settings_notifier.dart` — read `hasSeenFabPulse` from SharedPreferences; add `markFabPulseSeen()` method
+  - [x] Run `dart run build_runner build --delete-conflicting-outputs` (settings_notifier.g.dart already exists — regenerate after any changes)
 
-- [ ] Task 6: Build presentation widgets (AC: #5–#12)
-  - [ ] CREATE `lib/features/cycle/presentation/widgets/log_fab.dart` — `LogFAB` with pulse animation
-  - [ ] CREATE `lib/features/cycle/presentation/widgets/day_detail_sheet.dart` — DayDetailSheet bottom sheet
-  - [ ] CREATE `lib/features/cycle/presentation/widgets/calendar_cell.dart` — `CalendarCell` (today, default, menstruation phase states for this story)
-  - [ ] CREATE `lib/features/cycle/presentation/widgets/calendar_grid.dart` — `CalendarGrid` 7-column GridView
-  - [ ] CREATE `lib/features/cycle/presentation/widgets/month_header.dart` — `MonthHeader` with `<`/`>` navigation
-  - [ ] UPDATE `lib/features/cycle/presentation/screens/calendar_screen.dart` — replace placeholder with full CalendarScreen
+- [x] Task 6: Build presentation widgets (AC: #5–#12)
+  - [x] CREATE `lib/features/cycle/presentation/widgets/log_fab.dart` — `LogFAB` with pulse animation
+  - [x] CREATE `lib/features/cycle/presentation/widgets/day_detail_sheet.dart` — DayDetailSheet bottom sheet
+  - [x] CREATE `lib/features/cycle/presentation/widgets/calendar_cell.dart` — `CalendarCell` (today, default, menstruation phase states for this story)
+  - [x] CREATE `lib/features/cycle/presentation/widgets/calendar_grid.dart` — `CalendarGrid` 7-column GridView
+  - [x] CREATE `lib/features/cycle/presentation/widgets/month_header.dart` — `MonthHeader` with `<`/`>` navigation
+  - [x] UPDATE `lib/features/cycle/presentation/screens/calendar_screen.dart` — replace placeholder with full CalendarScreen
 
-- [ ] Task 7: Localisation (AC: #13)
-  - [ ] Add all new strings to `lib/core/l10n/app_en.arb`
-  - [ ] Add all new strings to `lib/core/l10n/app_fr.arb`
-  - [ ] Confirm `flutter gen-l10n` regenerates without errors
+- [x] Task 7: Localisation (AC: #13)
+  - [x] Add all new strings to `lib/core/l10n/app_en.arb`
+  - [x] Add all new strings to `lib/core/l10n/app_fr.arb`
+  - [x] Confirm `flutter gen-l10n` regenerates without errors
 
-- [ ] Task 8: Tests (AC: #14)
-  - [ ] CREATE `test/features/cycle/domain/use_cases/save_cycle_use_case_test.dart`
-  - [ ] Confirm full test suite passes: `flutter test`
+- [x] Task 8: Tests (AC: #14)
+  - [x] CREATE `test/features/cycle/domain/use_cases/save_cycle_use_case_test.dart`
+  - [x] Confirm full test suite passes: `flutter test`
 
 ## Dev Notes
 
@@ -149,7 +149,7 @@ test/features/cycle/domain/use_cases/
    TextColumn get bleedingIntensity => text().nullable()();
    ```
 4. Bump `schemaVersion` to `2`.
-5. Add migration strategy:
+5. Add migration strategy — **ADD `onCreate` and `onUpgrade` to the EXISTING `MigrationStrategy`; preserve the existing `beforeOpen` body intact**:
    ```dart
    @override
    MigrationStrategy get migration {
@@ -160,7 +160,11 @@ test/features/cycle/domain/use_cases/
            await m.addColumn(cycles, cycles.bleedingIntensity);
          }
        },
-       beforeOpen: (_) async {},
+       beforeOpen: (details) async {
+         // If opened with wrong key (keychain cleared, old DB file survived),
+         // Drift throws on first query. Map DriftException → DatabaseException
+         // in the Repository layer and delete the file to allow a fresh start.
+       },
      );
    }
    ```
@@ -249,7 +253,7 @@ abstract class ICycleRepository {
 **`save_cycle_use_case.dart`**:
 ```dart
 class SaveCycleUseCase {
-  const SaveCycleUseCase({required ICycleRepository repo});
+  const SaveCycleUseCase({required ICycleRepository repo}) : _repo = repo;
   final ICycleRepository _repo;
 
   Future<void> execute(Cycle cycle) => _repo.saveCycle(cycle);
@@ -318,7 +322,7 @@ class CycleRepositoryImpl implements ICycleRepository {
     try {
       await _dao.insertCycle(CycleMapper.toInsertCompanion(cycle));
     } on Exception catch (e, st) {
-      throw DatabaseException(e.toString(), cause: st);
+      throw DatabaseException(e.toString(), cause: e, stackTrace: st);
     }
   }
 
@@ -546,7 +550,21 @@ class CalendarScreen extends ConsumerWidget {
 }
 ```
 
-**Month state:** Track the currently displayed month with a simple `@riverpod` provider or local `ValueNotifier`. For Story 2.1, a private `Notifier<DateTime>` in the CalendarScreen file is cleanest. Full month animation is Story 2.4.
+**Month state:** Track the currently displayed month with a private `Notifier<DateTime>` defined in the CalendarScreen file (Riverpod-only — no `ValueNotifier`, no `setState` per project rules). Full month animation is Story 2.4.
+
+```dart
+// lib/features/cycle/presentation/screens/calendar_screen.dart (top of file)
+@riverpod
+class _DisplayedMonth extends _$DisplayedMonth {
+  @override
+  DateTime build() => DateTime(DateTime.now().year, DateTime.now().month);
+  void previous() => state = DateTime(state.year, state.month - 1);
+  void next() => state = DateTime(state.year, state.month + 1);
+}
+// → generates _displayedMonthProvider (private, auto-dispose)
+```
+
+Pass to children: `displayedMonth: ref.watch(_displayedMonthProvider)`. `MonthHeader` calls `ref.read(_displayedMonthProvider.notifier).previous()` / `.next()`.
 
 **`_CalendarBody`**: A private widget that takes `List<Cycle>`:
 - If `cycles.isEmpty`: show prompt card ("Log your first period to get started.")
@@ -560,20 +578,24 @@ Open via `showModalBottomSheet(...)` from both LogFAB tap and CalendarCell tap:
 
 ```dart
 void _openDayDetailSheet(BuildContext context, WidgetRef ref, DateTime date) {
+  // Capture container BEFORE the async gap; `_` ignores the builder context
+  // intentionally — the outer `context` is used to read the parent container,
+  // ensuring the sheet shares providers with the rest of the app.
+  final container = ProviderScope.containerOf(context);
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     isDismissible: true,
     enableDrag: true,
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
+      parent: container,
       child: DayDetailSheet(date: date),
     ),
   );
 }
 ```
 
-**`DayDetailSheet`** is a `ConsumerStatefulWidget`. Local state:
+**`DayDetailSheet`** is a `ConsumerStatefulWidget`. Use project spacing constants (import `lib/core/theme/app_theme.dart`): `AppSpacing.sheetInternalPadding` (20dp), `AppSpacing.screenHorizontalPadding` (20dp), `AppSpacing.componentGap` (12dp). Use `AppRadius.md` (12dp) for sheet corner radius. Local state:
 - `bool _periodStartSelected = false`
 - Check for existing cycle on this date via the `cycleProvider` stream
 
@@ -582,9 +604,9 @@ Structure:
 Scaffold (or just a Container with shape)
   SafeArea
     Column
-      _DragHandle (32dp × 4dp, neutral300, centered)
-      const SizedBox(height: 8)
-      Padding(horizontal: sheetInternalPadding)
+      _DragHandle (32dp × 4dp, AppColors.neutral300, centered)
+      const SizedBox(height: AppSpacing.denseGap)
+      Padding(horizontal: AppSpacing.sheetInternalPadding)
         Text(DateFormatter.formatDate(date, context), style: titleLarge)
       const Divider()
       Expanded(SingleChildScrollView(
@@ -613,20 +635,29 @@ Scaffold (or just a Container with shape)
 
 **`_PeriodStartToggle`**: A private widget. Outlined button style when unselected, filled primary when selected (use `FilledButton` vs `OutlinedButton` based on state, or toggle `ButtonStyle`).
 
-**`_save` method**:
+**`_save` method** — add `_isSaving` local state (prevents double-tap → duplicate row):
 ```dart
+bool _isSaving = false;
+
 Future<void> _save() async {
-  if (!_periodStartSelected) return; // nothing to save
-  final cycle = Cycle(
-    id: 0,  // autoincrement — ignored by Drift insert
-    startDate: widget.date,
-    endDate: null,
-  );
-  await ref.read(cycleProvider.notifier).saveCycle(cycle);
-  await AppHaptics.mediumImpact();
-  if (mounted) Navigator.of(context).pop();
+  if (!_periodStartSelected || _isSaving) return;
+  setState(() => _isSaving = true);
+  try {
+    final cycle = Cycle(
+      id: 0,  // autoincrement — ignored by Drift insert
+      startDate: widget.date,
+      endDate: null,
+    );
+    await ref.read(cycleProvider.notifier).saveCycle(cycle);
+    await AppHaptics.mediumImpact();
+    if (mounted) Navigator.of(context).pop();
+  } finally {
+    if (mounted) setState(() => _isSaving = false);
+  }
 }
 ```
+
+Wire `_isSaving` to the Save button: `onPressed: _isSaving ? null : _save`. Pattern mirrors `PrivacyScreen` `isLoading` guard.
 
 **No "Discard changes?" alert in Story 2.1** — that is Story 2.3. Simple dismiss via `Navigator.pop()` or drag-to-dismiss is sufficient.
 
@@ -814,6 +845,13 @@ Do NOT implement these in Story 2.1. Build the minimal structures that support e
 
 ---
 
+### Package Notes
+
+- **`intl`** — already a dependency (used by `DateFormatter`). Do NOT add to `pubspec.yaml`; do NOT run `flutter pub add intl`.
+- **`mocktail`** — already a `dev_dependency` (used in existing tests). Do NOT add it again.
+
+---
+
 ### References
 
 - [Source: _bmad-output/planning-artifacts/epics.md#Story 2.1]
@@ -838,11 +876,54 @@ claude-sonnet-4-6
 
 - Story 2.1 context created by create-story workflow. Full cycle stack analysis complete.
 - Key risks documented: schemaVersion bump (1→2), Riverpod 3 provider naming (`cycleProvider`), FAB pulse persistence, dark mode tint handling.
+- Implementation complete (2026-06-12). All 8 tasks done, 32/32 tests pass, zero analyzer issues.
+- Added `@DataClassName('CycleData')` to `Cycles` table to avoid naming conflict with domain entity `Cycle`.
+- Used `UncontrolledProviderScope(container: container)` in `showModalBottomSheet` — `ProviderScope(parent:)` removed in Riverpod 3.
+- Drift stream timer pending issue in tests: fixed by replacing widget tree with `MaterialApp(home: Scaffold())` + `pump(Duration.zero)` before closing DB, to let Drift's `StreamQueryStore.markAsClosed` zero-timer fire.
+- `_DisplayedMonth` private Riverpod notifier in `calendar_screen.dart` generates `_displayedMonthProvider` (file-scoped auto-dispose).
+- `cycleProvider` generated correctly from `CycleNotifier` (Riverpod 3 strips `Notifier` suffix).
 
 ### File List
 
-_(to be completed by dev agent during implementation)_
+**Created:**
+- `drift_schemas/drift_schema_v1.json`
+- `lib/features/cycle/domain/entities/cycle.dart`
+- `lib/features/cycle/domain/entities/cycle_phase.dart`
+- `lib/features/cycle/domain/entities/bleeding_intensity.dart`
+- `lib/features/cycle/domain/repositories/i_cycle_repository.dart`
+- `lib/features/cycle/domain/use_cases/save_cycle_use_case.dart`
+- `lib/features/cycle/data/datasources/cycle_dao.dart`
+- `lib/features/cycle/data/datasources/cycle_dao.g.dart`
+- `lib/features/cycle/data/mappers/cycle_mapper.dart`
+- `lib/features/cycle/data/repositories/cycle_repository_impl.dart`
+- `lib/features/cycle/presentation/notifiers/cycle_notifier.dart`
+- `lib/features/cycle/presentation/notifiers/cycle_notifier.g.dart`
+- `lib/features/cycle/presentation/widgets/log_fab.dart`
+- `lib/features/cycle/presentation/widgets/day_detail_sheet.dart`
+- `lib/features/cycle/presentation/widgets/calendar_cell.dart`
+- `lib/features/cycle/presentation/widgets/calendar_grid.dart`
+- `lib/features/cycle/presentation/widgets/month_header.dart`
+- `lib/features/cycle/presentation/screens/calendar_screen.g.dart`
+- `test/features/cycle/domain/use_cases/save_cycle_use_case_test.dart`
+
+**Modified:**
+- `lib/core/database/app_database.dart` — added `@DataClassName('CycleData')`, `bleedingIntensity` column, schemaVersion 2, migration, CycleDao registration
+- `lib/core/database/app_database.g.dart` — regenerated (CycleData, cycleDao accessor)
+- `lib/features/cycle/presentation/screens/calendar_screen.dart` — replaced placeholder with full CalendarScreen
+- `lib/features/settings/domain/entities/app_settings.dart` — added `hasSeenFabPulse`
+- `lib/features/settings/presentation/notifiers/settings_notifier.dart` — added `markFabPulseSeen()`
+- `lib/features/settings/presentation/notifiers/settings_notifier.g.dart` — regenerated
+- `lib/core/l10n/app_en.arb` — added 8 new strings
+- `lib/core/l10n/app_fr.arb` — added 8 new strings
+- `lib/core/l10n/app_localizations.dart` — regenerated
+- `lib/core/l10n/app_localizations_en.dart` — regenerated
+- `lib/core/l10n/app_localizations_fr.dart` — regenerated
+- `test/core/database/app_database_test.dart` — updated schemaVersion assertion 1→2
+- `test/navigation/main_navigation_test.dart` — updated for new CalendarScreen (DB override, teardown fix)
+- `test/widget_test.dart` — updated for Drift stream timer teardown
 
 ### Change Log
 
 - 2026-06-12: Story 2.1 created — comprehensive context engine analysis complete. Status → ready-for-dev.
+- 2026-06-12: Story 2.1 validated — 3 critical fixes applied (SaveCycleUseCase constructor, DatabaseException params, migration beforeOpen preservation) + 5 enhancements (isSaving guard, displayedMonth Notifier impl, AppSpacing constants, ProviderScope container capture, package notes).
+- 2026-06-12: Story 2.1 implemented — full cycle stack: domain entities, repository, DAO, mapper, Riverpod StreamNotifier, CalendarScreen, LogFAB, DayDetailSheet, CalendarGrid, CalendarCell, MonthHeader, l10n. DB schema v2 with migration. 32/32 tests pass. Status → review.

@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:period_tracker/app.dart';
@@ -16,7 +17,6 @@ void main() {
   testWidgets('App smoke test', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'hasSeenPrivacyScreen': true});
     final db = AppDatabase(NativeDatabase.memory());
-    addTearDown(db.close);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -26,7 +26,12 @@ void main() {
         child: const PeriodTrackerApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.byType(MainNavigation), findsOneWidget);
+    // Replace widget tree so ProviderScope disposes providers (cancels Drift streams).
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    // Pump zero-duration to let Drift's stream-cancel timer fire.
+    await tester.pump(Duration.zero);
+    await db.close();
   });
 }
