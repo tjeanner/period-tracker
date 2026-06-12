@@ -50,7 +50,9 @@ _Critical rules and patterns AI agents must follow when implementing code in thi
 #### Riverpod 3.0
 
 - **Always use `@riverpod` codegen**: never write providers manually; `build_runner` generates `.g.dart` files
-- **`AsyncNotifier<T>`**: for async state (DB reads, operations with loading); **`Notifier<T>`**: for sync UI state; **`StateProvider`**: scalars only (e.g., active tab index)
+- **`AsyncNotifier<T>`**: for async state (DB reads, operations with loading); **`Notifier<T>`**: for sync UI state; for scalar UI state (e.g., active tab index) use an inline `Notifier<int>` subclass with `NotifierProvider` — `StateProvider` is removed in Riverpod 3
+- **Provider naming (codegen)**: Riverpod 3 strips the `Notifier` suffix — `SettingsNotifier` → `settingsProvider`, `AppLockNotifier` → `appLockProvider`; function providers keep their name (e.g., `startupStateProvider`)
+- **No `.valueOrNull`**: removed in Riverpod 3 — use `.asData?.value` to safely unwrap async state
 - **`StreamNotifier<T>`**: for providers backed by Drift streams (reactive data); implement `build()` returning the stream
 - **`ref.watch()`** only inside `build()` — **`ref.read()`** only inside action methods, never in `build()`
 - **`select()`**: use to limit rebuilds when only a subset of state is needed
@@ -89,11 +91,11 @@ ref.watch(cyclesProvider).when(
 
 ```dart
 @riverpod
-StartupState startupState(ref) {
-  final hasSeenPrivacy = ref.watch(settingsNotifierProvider)
-      .valueOrNull?.hasSeenPrivacyScreen ?? false;
+StartupState startupState(Ref ref) {
+  final hasSeenPrivacy = ref.watch(settingsProvider)
+      .asData?.value?.hasSeenPrivacyScreen ?? false;
   if (!hasSeenPrivacy) return StartupState.onboarding;
-  final isLocked = ref.watch(appLockNotifierProvider).valueOrNull ?? false;
+  final isLocked = ref.watch(appLockProvider).asData?.value ?? false;
   if (isLocked) return StartupState.locked;
   return StartupState.ready;
 }
@@ -217,6 +219,7 @@ Every feature with a DB-backed entity must have a mapper in `data/mappers/`.
 - **`sqlcipher_flutter_libs`**: obsolete — use `sqlite3` v3.x with SQLite3MultipleCiphers via Drift 2.33.0+
 - **Loading state for local writes**: local DB operations are instantaneous; never show a spinner for insert/update/delete
 - **Direct `appDatabase` access in a Notifier**: always via Repository interface
+- **Phase tint in dark mode**: never use `AppColors.phase*Tint` tokens in dark mode — apply `phaseColor.withValues(alpha: 0.15)` on `AppColors.darkSurface` directly in the widget; light-mode tint tokens are light-mode only
 
 #### Critical Edge Cases
 

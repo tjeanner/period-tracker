@@ -4,7 +4,7 @@ baseline_commit: 52e6efd
 
 # Story 1.5: First Launch Privacy Screen
 
-Status: done
+Status: done  <!-- reviewed 2026-06-12, 3rd pass -->
 
 ## Story
 
@@ -467,9 +467,24 @@ claude-sonnet-4-6
 - [x] [Review][Defer] Disclaimer médical sans référence à un professionnel de santé — décision produit/légale pour une future story — deferred, pre-existing
 - [x] [Review][Defer] `startupStateProvider` AsyncError path non testé — pre-existing gap dans startup_state_test — deferred, pre-existing
 
+#### 2nd Pass — 2026-06-12
+
+- [x] [Review][Decision] `minSdk = flutter.minSdkVersion` abaisse le minSdk à 21 — restauré à `23` (exigence API 23+ flutter_secure_storage) [`android/app/build.gradle.kts:10`]
+- [x] [Review][Decision] `AndroidOptions(encryptedSharedPreferences: true)` supprimé lors du bump `flutter_secure_storage` 9.2.4→10.3.1 — **accepté**: défaut 10.x conservé; risque migration cassée inexistant en pré-release [`lib/core/security/encryption_service.dart:8`]
+- [x] [Review][Patch] `catch (_) {}` silencieux sur `markPrivacySeen()` — supprimé; exception remonte au framework Flutter [`lib/features/onboarding/presentation/screens/privacy_screen.dart:86-91`]
+- [x] [Review][Patch] `settingsProvider` pas encore chargé au tap Continue — bouton désactivé (`onPressed: null`) pendant `AsyncLoading` via `isLoading` watch [`lib/features/onboarding/presentation/screens/privacy_screen.dart:80-91`]
+- [x] [Review][Patch] `AppColors.primary` hardcodé pour titre et icônes alors que le fond utilise `colorScheme.primaryContainer` (adaptatif) — migré vers `colorScheme.primary` pour titre et icônes `_PrivacyBlock` [`lib/features/onboarding/presentation/screens/privacy_screen.dart:38,119`]
+- [x] [Review][Defer] `local_auth ^3.0.0` bump majeur — API potentiellement cassée pour Story 5.2; aucun call site existant à tester pour l'instant [`pubspec.yaml`] — deferred, pre-existing
+- [x] [Review][Defer] `flutter_local_notifications ^22.0.0` bump majeur — API non testée; bloquera Story 4.1 si constructeurs renommés [`pubspec.yaml`] — deferred, pre-existing
+- [x] [Review][Defer] `fl_chart ^1.2.0` bump majeur depuis 0.69 — API non testée; bloquera Stories 3.2-3.3 [`pubspec.yaml`] — deferred, pre-existing
+- [x] [Review][Defer] `sqlite3_flutter_libs 0.6.0+eol` — tag `+eol` dans pubspec.lock, pas de patches futurs attendus [`pubspec.lock`] — deferred, pre-existing
+- [x] [Review][Defer] `FlutterLogo` placeholder — remplacement par vrai asset app icon prévu dans story future [`lib/features/onboarding/presentation/screens/privacy_screen.dart:34`] — deferred, pre-existing
+- [x] [Review][Defer] Background dark mode (`colorScheme.primaryContainer` ≠ `AppColors.primarySurfaceTint` en dark mode) — décision intentionnelle 1ère review; spec AC2 dévié en dark mode [`lib/features/onboarding/presentation/screens/privacy_screen.dart:20`] — deferred, intentional decision
+
 ## Change Log
 
 - 2026-06-11: Story 1.5 created — comprehensive context engine analysis complete.
 - 2026-06-11: Story 1.5 implemented — PrivacyScreen built, l10n strings added (EN+FR), 4 tests written, all 30 suite tests pass. Status → review.
 - 2026-06-11: Code review complete — 7 patches applied (incl. 1 decision resolved), 5 deferred, 5 dismissed. Status → done.
 - 2026-06-11: Code review 2nd pass — 2 additional patches applied (excludeSemantics removed, neutral500 restored), 1 deferred, 3 dismissed.
+- 2026-06-12: Code review 3rd pass — 4 patches applied (minSdk=23, catch supprimé, isLoading guard, colorScheme.primary), 2 decisions resolved, 6 deferred, 7 dismissed. Status → done.

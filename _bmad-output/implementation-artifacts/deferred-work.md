@@ -58,3 +58,12 @@
 - **Disclaimer médical sans référence à un professionnel de santé** — Les régulations EU MDR et FDA recommandent une directive vers un professionnel de santé. Décision produit/légale pour une future story.
 - **`startupStateProvider` AsyncError path non testé** — Si `settingsProvider` émet `AsyncError` (corruption SharedPreferences), le fallback `onboarding` est le comportement attendu mais n'est pas couvert par un test. Pre-existing gap dans `startup_state_test.dart`.
 - **Test 200% scale — assertion `>= 52` triviale** — Le `SizedBox(height: 52)` contraint le bouton à exactement 52dp quelle que soit l'échelle ; l'assertion `greaterThanOrEqualTo(52)` est toujours vraie. La vraie garde est `tester.takeException()`. Adresser si un test de clipping visuel plus robuste est souhaité.
+
+## Deferred from: code review of 1-5-first-launch-privacy-screen 3rd pass (2026-06-12)
+
+- **`local_auth ^3.0.0` bump majeur** — Aucun call site existant avant Story 5.2 (App Lock Setup). Vérifier l'API `LocalAuthentication.authenticate()` (signature modifiée dans 3.x) avant d'implémenter Story 5.2.
+- **`flutter_local_notifications ^22.0.0` bump majeur** — API de setup Android (canaux, permissions) réécrite depuis 18.x. Vérifier constructeurs et `requestPermissions()` lors de Story 4.1.
+- **`fl_chart ^1.2.0` bump majeur depuis 0.69** — Constructeurs `LineChart` / `BarChart` modifiés en 1.x. Vérifier les breaking changes avant Stories 3.2-3.3.
+- **`sqlite3_flutter_libs 0.6.0+eol`** — Version marquée end-of-life dans pubspec.lock. Surveiller une version de remplacement ou un fork maintenu avant d'ajouter des fonctionnalités DB critiques.
+- **`FlutterLogo` placeholder dans PrivacyScreen** — À remplacer par `Image.asset('assets/icon/app_icon.png', width: 80, height: 80)` lors de la configuration des assets app icon (story future).
+- **Background dark mode PrivacyScreen** — `colorScheme.primaryContainer` en dark mode ≠ `AppColors.primarySurfaceTint` (#F5EAF5) de la spec AC2. Décision intentionnelle prise en 1ère review pour le support dark mode. Revisiter si le design system dark mode est formalisé.

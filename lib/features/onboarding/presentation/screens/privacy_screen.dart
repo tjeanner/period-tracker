@@ -13,8 +13,8 @@ class PrivacyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-
     final colorScheme = Theme.of(context).colorScheme;
+    final isLoading = !ref.watch(settingsProvider).hasValue;
 
     return Scaffold(
       backgroundColor: colorScheme.primaryContainer,
@@ -35,7 +35,7 @@ class PrivacyScreen extends ConsumerWidget {
                     Text(
                       l10n.appName,
                       style: AppTextStyles.headlineLarge.copyWith(
-                        color: AppColors.primary,
+                        color: colorScheme.primary,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -83,13 +83,13 @@ class PrivacyScreen extends ConsumerWidget {
                 width: double.infinity,
                 height: 52,
                 child: FilledButton(
-                  onPressed: () async {
-                    try {
-                      await ref
-                          .read(settingsProvider.notifier)
-                          .markPrivacySeen();
-                    } catch (_) {}
-                  },
+                  onPressed: isLoading
+                      ? null
+                      : () async {
+                          await ref
+                              .read(settingsProvider.notifier)
+                              .markPrivacySeen();
+                        },
                   child: Text(
                     l10n.privacyContinue,
                     style: AppTextStyles.labelLarge,
@@ -115,7 +115,7 @@ class _PrivacyBlock extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: AppColors.primary, size: 24, semanticLabel: ''),
+        Icon(icon, color: Theme.of(context).colorScheme.primary, size: 24, semanticLabel: ''),
         const SizedBox(width: AppSpacing.componentGap),
         Expanded(
           child: Text(
