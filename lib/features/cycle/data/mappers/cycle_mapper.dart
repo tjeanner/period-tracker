@@ -9,7 +9,9 @@ class CycleMapper {
     startDate: data.startDate,
     endDate: data.endDate,
     bleedingIntensity: data.bleedingIntensity != null
-        ? BleedingIntensity.values.byName(data.bleedingIntensity!)
+        ? BleedingIntensity.values
+            .where((e) => e.name == data.bleedingIntensity)
+            .firstOrNull
         : null,
   );
 

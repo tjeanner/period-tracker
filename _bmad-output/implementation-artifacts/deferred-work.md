@@ -88,3 +88,9 @@
 - **`sqlite3_flutter_libs 0.6.0+eol`** — Version marquée end-of-life dans pubspec.lock. Surveiller une version de remplacement ou un fork maintenu avant d'ajouter des fonctionnalités DB critiques.
 - **`FlutterLogo` placeholder dans PrivacyScreen** — À remplacer par `Image.asset('assets/icon/app_icon.png', width: 80, height: 80)` lors de la configuration des assets app icon (story future).
 - **Background dark mode PrivacyScreen** — `colorScheme.primaryContainer` en dark mode ≠ `AppColors.primarySurfaceTint` (#F5EAF5) de la spec AC2. Décision intentionnelle prise en 1ère review pour le support dark mode. Revisiter si le design system dark mode est formalisé.
+
+## Deferred from: code review of 2-2-log-period-end-and-bleeding-intensity (2026-06-12)
+
+- **`copyWith` null-clearing limitation (`endDate`/`bleedingIntensity`)** — `field ?? this.field` pattern in `Cycle.copyWith` cannot clear nullable fields to `null`. Documented known limitation; `_save()` correctly constructs `Cycle(...)` explicitly as workaround. Address with sentinel/wrapper pattern if future callers need null-clearing semantics.
+- **Open-cycle `DateTime.now()` boundary — midnight edge case** — `_cycleForDate` and `_findCycleForDate` use `cycle.endDate ?? DateTime.now()` as end boundary; a cell rendered exactly at midnight may briefly mismatch if `DateTime.now()` ticks between two evaluations. Pre-existing pattern from Story 2.1; impact is cosmetic and transient.
+- **`_existingCycle` stale after error recovery path** — `_initialized = true` prevents re-init when `cycleProvider` emits a new value after a failed save; if the sheet stays open after a save error, `_existingCycle` reflects pre-error state. Self-heals by closing and reopening the sheet. Consider resetting `_initialized` in the error catch block in a future DayDetailSheet refactor.

@@ -36,5 +36,7 @@
   "bleedingLight": "Light",
   "bleedingMedium": "Medium",
   "bleedingHeavy": "Heavy",
-  "endDateBeforeStartError": "End date must be on or after start date."
+  "endDateBeforeStartError": "End date must be on or after start date.",
+  "semanticsSelected": "selected",
+  "semanticsNotSelected": "not selected"
 }
