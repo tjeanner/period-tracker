@@ -48,7 +48,8 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
       _existingCycle = existing;
       if (existing != null) {
         _periodStartSelected = true;
-        _periodEndSelected = existing.endDate != null;
+        _periodEndSelected = existing.endDate != null &&
+            _dateOnly(existing.endDate!) == _dateOnly(widget.date);
         _bleedingIntensity = existing.bleedingIntensity;
       }
     });
@@ -64,7 +65,8 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
       _existingCycle = existing;
       if (existing != null) {
         _periodStartSelected = true;
-        _periodEndSelected = existing.endDate != null;
+        _periodEndSelected = existing.endDate != null &&
+            _dateOnly(existing.endDate!) == _dateOnly(widget.date);
         _bleedingIntensity = existing.bleedingIntensity;
       }
     }
@@ -184,9 +186,13 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
                     label: l10n.periodStart,
                     onTap: _existingCycle != null
                         ? null
-                        : () => setState(
-                              () => _periodStartSelected = !_periodStartSelected,
-                            ),
+                        : () => setState(() {
+                              _periodStartSelected = !_periodStartSelected;
+                              if (!_periodStartSelected) {
+                                _periodEndSelected = false;
+                                _showEndDateError = false;
+                              }
+                            }),
                   ),
                   const SizedBox(height: AppSpacing.denseGap),
                   _PeriodEndToggle(

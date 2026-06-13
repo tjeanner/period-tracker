@@ -54,7 +54,7 @@ development_status:
   # Epic 2: Cycle & Symptom Logging with Calendar
   epic-2: in-progress
   2-1-log-period-start-cycle-stack-and-calendar-foundation: done
-  2-2-log-period-end-and-bleeding-intensity: in-progress
+  2-2-log-period-end-and-bleeding-intensity: done
   2-3-edit-and-delete-cycle-entries: backlog
   2-4-calendar-phase-visualization-and-month-navigation: backlog
   2-5-symptom-logging: backlog
