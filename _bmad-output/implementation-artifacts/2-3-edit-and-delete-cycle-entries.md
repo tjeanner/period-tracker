@@ -176,9 +176,9 @@ ADD import at top of file:
 import '../../domain/use_cases/delete_cycle_use_case.dart';
 ```
 
-Generated provider name (Riverpod 3 codegen strips `UseCase` suffix... no wait): 
-- `deleteCycleUseCaseProvider` (function provider, keeps full name)
-- `cycleProvider` unchanged (`CycleNotifier` → `cycleProvider`)
+Generated provider names (Riverpod 3 codegen rules):
+- `deleteCycleUseCaseProvider` — function providers keep their full name
+- `cycleProvider` unchanged — class notifiers strip the `Notifier` suffix (`CycleNotifier` → `cycleProvider`)
 
 Run `dart run build_runner build --delete-conflicting-outputs` after this change.
 
@@ -213,6 +213,15 @@ GestureDetector(
   behavior: HitTestBehavior.opaque,
   ...
 )
+```
+
+Also update the `Semantics` wrapper (WCAG 2.1 AA — long-press must be discoverable by screen readers):
+```dart
+return Semantics(
+  label: semanticLabel,
+  button: true,
+  onLongPressHint: onLongPress != null ? 'Edit or delete entry' : null,  // ADD
+  child: GestureDetector(
 ```
 
 No other changes to `CalendarCell`.
@@ -347,14 +356,14 @@ class _CalendarBody extends StatelessWidget {
     required this.cycles,
     required this.displayedMonth,
     required this.onCellTap,
-    required this.onCellLongPress,  // ADD
+    required this.onCellLongPress,  // ADD — required (not nullable); both data and loading branches always supply it
     this.showEmptyState = true,
   });
 
   final List<Cycle> cycles;
   final DateTime displayedMonth;
   final void Function(DateTime) onCellTap;
-  final void Function(DateTime) onCellLongPress;  // ADD
+  final void Function(DateTime) onCellLongPress;  // ADD — required, never nullable
   final bool showEmptyState;
   ...
   // In build():
