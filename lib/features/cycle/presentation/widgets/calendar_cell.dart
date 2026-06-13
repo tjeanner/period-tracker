@@ -12,11 +12,13 @@ class CalendarCell extends StatelessWidget {
     required this.date,
     required this.cycles,
     required this.onTap,
+    this.onLongPress,
   });
 
   final DateTime date;
   final List<Cycle> cycles;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   static DateTime _dateOnly(DateTime dt) =>
       DateTime(dt.toLocal().year, dt.toLocal().month, dt.toLocal().day);
@@ -89,8 +91,10 @@ class CalendarCell extends StatelessWidget {
     return Semantics(
       label: semanticLabel,
       button: true,
+      onLongPressHint: onLongPress != null ? 'Edit or delete entry' : null,
       child: GestureDetector(
         onTap: onTap,
+        onLongPress: onLongPress,
         behavior: HitTestBehavior.opaque,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),

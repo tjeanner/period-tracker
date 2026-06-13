@@ -4,7 +4,7 @@ baseline_commit: 50b8f7c
 
 # Story 2.3: Edit & Delete Cycle Entries
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -27,42 +27,42 @@ So that I can correct mistakes without losing my entire cycle history.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create DeleteCycleUseCase (AC: #6)
-  - [ ] CREATE `lib/features/cycle/domain/use_cases/delete_cycle_use_case.dart`
+- [x] Task 1: Create DeleteCycleUseCase (AC: #6)
+  - [x] CREATE `lib/features/cycle/domain/use_cases/delete_cycle_use_case.dart`
 
-- [ ] Task 2: Implement deleteCycle in data layer (AC: #6)
-  - [ ] UPDATE `lib/features/cycle/data/repositories/cycle_repository_impl.dart`:
+- [x] Task 2: Implement deleteCycle in data layer (AC: #6)
+  - [x] UPDATE `lib/features/cycle/data/repositories/cycle_repository_impl.dart`:
     - Remove `UnimplementedError` from `deleteCycle(int id)`
     - Implement with `_dao.deleteCycle(id)`, check `affected == 0` → throw `DatabaseException('Cycle not found: id=$id')`
     - Wrap in `try/catch` matching the `updateCycle` pattern
 
-- [ ] Task 3: Extend Riverpod providers (AC: #6)
-  - [ ] UPDATE `lib/features/cycle/presentation/notifiers/cycle_notifier.dart`:
+- [x] Task 3: Extend Riverpod providers (AC: #6)
+  - [x] UPDATE `lib/features/cycle/presentation/notifiers/cycle_notifier.dart`:
     - Add `deleteCycleUseCaseProvider`
     - Add `deleteCycle(int id)` action to `CycleNotifier`
-  - [ ] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_notifier.g.dart`
+  - [x] Run `dart run build_runner build --delete-conflicting-outputs` and commit `cycle_notifier.g.dart`
 
-- [ ] Task 4: Add onLongPress to CalendarCell (AC: #1, #7)
-  - [ ] UPDATE `lib/features/cycle/presentation/widgets/calendar_cell.dart`:
+- [x] Task 4: Add onLongPress to CalendarCell (AC: #1, #7)
+  - [x] UPDATE `lib/features/cycle/presentation/widgets/calendar_cell.dart`:
     - Add `onLongPress: VoidCallback?` parameter
     - Pass `onLongPress` to `GestureDetector`
 
-- [ ] Task 5: Thread onLongPress through CalendarGrid (AC: #1, #7)
-  - [ ] UPDATE `lib/features/cycle/presentation/widgets/calendar_grid.dart`:
+- [x] Task 5: Thread onLongPress through CalendarGrid (AC: #1, #7)
+  - [x] UPDATE `lib/features/cycle/presentation/widgets/calendar_grid.dart`:
     - Add `onCellLongPress: void Function(DateTime)?` parameter
     - Pass it as `onLongPress: () => onCellLongPress?.call(day)` in `CalendarCell`
 
-- [ ] Task 6: Implement context menu + delete flow in CalendarScreen (AC: #1, #4, #5, #6, #7)
-  - [ ] UPDATE `lib/features/cycle/presentation/screens/calendar_screen.dart`:
+- [x] Task 6: Implement context menu + delete flow in CalendarScreen (AC: #1, #4, #5, #6, #7)
+  - [x] UPDATE `lib/features/cycle/presentation/screens/calendar_screen.dart`:
     - Add `_cycleForDate(DateTime date, List<Cycle> cycles) → Cycle?` static helper (same `_dateOnly` logic as CalendarCell)
     - Add `_openContextMenu(BuildContext context, DateTime date, List<Cycle> cycles)` method
-    - Create private `_CycleContextAction` enum: `edit`, `delete`
+    - Create private `_CycleContextAction` enum: `edit` (delete handled internally, no return value needed)
     - Create private `_CycleActionSheet` widget (`ConsumerStatefulWidget`) showing two `ListTile`s; handles delete confirmation dialog and deletion; returns `_CycleContextAction.edit` to caller on edit
     - Update `_CalendarBody` to receive and pass `onCellLongPress`
     - Wire `onCellLongPress` in both `data` and `loading` branches
 
-- [ ] Task 7: Edit mode + Discard dialog in DayDetailSheet (AC: #2, #3, #8)
-  - [ ] UPDATE `lib/features/cycle/presentation/widgets/day_detail_sheet.dart`:
+- [x] Task 7: Edit mode + Discard dialog in DayDetailSheet (AC: #2, #3, #8)
+  - [x] UPDATE `lib/features/cycle/presentation/widgets/day_detail_sheet.dart`:
     - Add optional `cycleToEdit: Cycle?` constructor parameter (defaults to `null`)
     - Add `_isEditMode` getter: `widget.cycleToEdit != null`
     - In `initState`, if `cycleToEdit != null`, skip auto-detection and initialize directly from `cycleToEdit`
@@ -71,14 +71,14 @@ So that I can correct mistakes without losing my entire cycle history.
     - Wrap content in `PopScope(canPop: false, onPopInvokedWithResult: ...)` to intercept dismiss
     - Show "Discard changes?" `AlertDialog` when `_hasUnsavedChanges()` is true and user tries to dismiss
 
-- [ ] Task 8: Localisation (AC: #9)
-  - [ ] Add new strings to `lib/core/l10n/app_en.arb`
-  - [ ] Add new strings to `lib/core/l10n/app_fr.arb`
-  - [ ] Run `flutter gen-l10n` and confirm zero errors
+- [x] Task 8: Localisation (AC: #9)
+  - [x] Add new strings to `lib/core/l10n/app_en.arb`
+  - [x] Add new strings to `lib/core/l10n/app_fr.arb`
+  - [x] Run `flutter gen-l10n` and confirm zero errors
 
-- [ ] Task 9: Tests (AC: #10)
-  - [ ] CREATE `test/features/cycle/domain/use_cases/delete_cycle_use_case_test.dart`
-  - [ ] Run `flutter test` — confirm all pass (currently 33 tests)
+- [x] Task 9: Tests (AC: #10)
+  - [x] CREATE `test/features/cycle/domain/use_cases/delete_cycle_use_case_test.dart`
+  - [x] Run `flutter test` — confirm all pass (34 tests, up from 33)
 
 ## Dev Notes
 
@@ -872,11 +872,31 @@ claude-sonnet-4-6
 - Key design decisions: `_CycleActionSheet` as `ConsumerStatefulWidget` to own delete flow; `_openContextMenu` async/await ModalBottomSheet result for clean edit transition; `PopScope(canPop: false)` for discard dialog; `cycleToEdit` parameter on `DayDetailSheet` for clean edit mode injection.
 - `deleteCycle` already declared in `ICycleRepository` and implemented in `CycleDAO` — only `CycleRepositoryImpl` stub and notifier action need implementation.
 - `_cycleForDate` logic deliberately duplicated in `CalendarScreen` (same 3-line function as in `CalendarCell`) — avoids coupling presentation widgets to each other.
+- Implementation complete 2026-06-13. `_CycleContextAction` enum reduced to `edit` only — delete path never returns a value from the action sheet (self-contained). Navigator captured before async gap in `PopScope.onPopInvokedWithResult` to satisfy `use_build_context_synchronously` lint. All 34 tests pass, `flutter analyze` zero issues.
 
 ### File List
+
+**Created:**
+- `lib/features/cycle/domain/use_cases/delete_cycle_use_case.dart`
+- `test/features/cycle/domain/use_cases/delete_cycle_use_case_test.dart`
+
+**Modified:**
+- `lib/features/cycle/data/repositories/cycle_repository_impl.dart`
+- `lib/features/cycle/presentation/notifiers/cycle_notifier.dart`
+- `lib/features/cycle/presentation/notifiers/cycle_notifier.g.dart`
+- `lib/features/cycle/presentation/widgets/calendar_cell.dart`
+- `lib/features/cycle/presentation/widgets/calendar_grid.dart`
+- `lib/features/cycle/presentation/screens/calendar_screen.dart`
+- `lib/features/cycle/presentation/widgets/day_detail_sheet.dart`
+- `lib/core/l10n/app_en.arb`
+- `lib/core/l10n/app_fr.arb`
+- `lib/core/l10n/app_localizations.dart` (regenerated)
+- `lib/core/l10n/app_localizations_en.dart` (regenerated)
+- `lib/core/l10n/app_localizations_fr.dart` (regenerated)
 
 ### Review Findings
 
 ### Change Log
 
 - 2026-06-13: Story 2.3 created — comprehensive context engine analysis complete. Status → ready-for-dev.
+- 2026-06-13: Story 2.3 implemented — all 9 tasks complete. 34 tests pass, zero analysis issues. Status → review.

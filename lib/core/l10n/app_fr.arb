@@ -32,5 +32,21 @@
   "bleedingHeavy": "Abondantes",
   "endDateBeforeStartError": "La date de fin doit être identique ou postérieure à la date de début.",
   "semanticsSelected": "sélectionnée",
-  "semanticsNotSelected": "non sélectionnée"
+  "semanticsNotSelected": "non sélectionnée",
+  "update": "Mettre à jour",
+  "editEntry": "Modifier l'entrée",
+  "deleteEntry": "Supprimer l'entrée",
+  "deleteEntryTitle": "Supprimer l'entrée",
+  "deleteEntryForDate": "Supprimer l'entrée pour le {date} ?",
+  "@deleteEntryForDate": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+  "discardChangesTitle": "Abandonner les modifications ?",
+  "discardChangesMessage": "Vos modifications seront perdues.",
+  "keepEditing": "Continuer l'édition",
+  "discard": "Abandonner"
 }

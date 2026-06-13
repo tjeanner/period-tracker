@@ -38,5 +38,21 @@
   "bleedingHeavy": "Heavy",
   "endDateBeforeStartError": "End date must be on or after start date.",
   "semanticsSelected": "selected",
-  "semanticsNotSelected": "not selected"
+  "semanticsNotSelected": "not selected",
+  "update": "Update",
+  "editEntry": "Edit entry",
+  "deleteEntry": "Delete entry",
+  "deleteEntryTitle": "Delete entry",
+  "deleteEntryForDate": "Delete entry for {date}?",
+  "@deleteEntryForDate": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "discardChangesTitle": "Discard changes?",
+  "discardChangesMessage": "Your changes will be lost.",
+  "keepEditing": "Keep editing",
+  "discard": "Discard"
 }

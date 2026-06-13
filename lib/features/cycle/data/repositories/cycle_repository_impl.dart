@@ -40,6 +40,13 @@ class CycleRepositoryImpl implements ICycleRepository {
 
   @override
   Future<void> deleteCycle(int id) async {
-    throw UnimplementedError('deleteCycle');
+    try {
+      final affected = await _dao.deleteCycle(id);
+      if (affected == 0) throw DatabaseException('Cycle not found: id=$id');
+    } on DatabaseException {
+      rethrow;
+    } on Exception catch (e, st) {
+      throw DatabaseException(e.toString(), cause: e, stackTrace: st);
+    }
   }
 }

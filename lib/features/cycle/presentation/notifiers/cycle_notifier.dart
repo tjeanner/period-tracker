@@ -4,6 +4,7 @@ import '../../data/datasources/cycle_dao.dart';
 import '../../data/repositories/cycle_repository_impl.dart';
 import '../../domain/entities/cycle.dart';
 import '../../domain/repositories/i_cycle_repository.dart';
+import '../../domain/use_cases/delete_cycle_use_case.dart';
 import '../../domain/use_cases/save_cycle_use_case.dart';
 import '../../domain/use_cases/update_cycle_use_case.dart';
 
@@ -23,6 +24,10 @@ SaveCycleUseCase saveCycleUseCase(Ref ref) =>
 @riverpod
 UpdateCycleUseCase updateCycleUseCase(Ref ref) =>
     UpdateCycleUseCase(repo: ref.watch(cycleRepositoryProvider));
+
+@riverpod
+DeleteCycleUseCase deleteCycleUseCase(Ref ref) =>
+    DeleteCycleUseCase(repo: ref.watch(cycleRepositoryProvider));
 
 @riverpod
 class CycleNotifier extends _$CycleNotifier {
@@ -48,6 +53,16 @@ class CycleNotifier extends _$CycleNotifier {
       state = AsyncValue.error(e, st);
       ref.invalidateSelf(); // recover calendar stream
       rethrow; // let caller handle error display
+    }
+  }
+
+  Future<void> deleteCycle(int id) async {
+    try {
+      await ref.read(deleteCycleUseCaseProvider).execute(id);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+      ref.invalidateSelf(); // recover calendar stream
+      rethrow;
     }
   }
 }

@@ -10,11 +10,13 @@ class CalendarGrid extends StatelessWidget {
     required this.cycles,
     required this.displayedMonth,
     required this.onCellTap,
+    this.onCellLongPress,
   });
 
   final List<Cycle> cycles;
   final DateTime displayedMonth;
   final void Function(DateTime) onCellTap;
+  final void Function(DateTime)? onCellLongPress;
 
   // Jan 6 2025 is a Monday — reference date for generating localized weekday headers
   static final _refMonday = DateTime(2025, 1, 6);
@@ -76,6 +78,7 @@ class CalendarGrid extends StatelessWidget {
               date: day,
               cycles: cycles,
               onTap: () => onCellTap(day),
+              onLongPress: onCellLongPress != null ? () => onCellLongPress!(day) : null,
             );
           },
         ),

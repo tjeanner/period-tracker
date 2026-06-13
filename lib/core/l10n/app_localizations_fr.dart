@@ -111,8 +111,43 @@ class AppLocalizationsFr extends AppLocalizations {
       'La date de fin doit être identique ou postérieure à la date de début.';
 
   @override
-  String get semanticsSelected => 'sélectionné';
+  String get semanticsSelected => 'sélectionnée';
 
   @override
-  String get semanticsNotSelected => 'non sélectionné';
+  String get semanticsNotSelected => 'non sélectionnée';
+
+  @override
+  String get update => 'Mettre à jour';
+
+  @override
+  String get editEntry => 'Modifier l\'entrée';
+
+  @override
+  String get deleteEntry => 'Supprimer l\'entrée';
+
+  @override
+  String get deleteEntryTitle => 'Supprimer l\'entrée';
+
+  @override
+  String deleteEntryForDate(String date) {
+    return 'Supprimer l\'entrée pour le $date ?';
+  }
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get discardChangesTitle => 'Abandonner les modifications ?';
+
+  @override
+  String get discardChangesMessage => 'Vos modifications seront perdues.';
+
+  @override
+  String get keepEditing => 'Continuer l\'édition';
+
+  @override
+  String get discard => 'Abandonner';
 }

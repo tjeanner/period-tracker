@@ -113,4 +113,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get semanticsNotSelected => 'not selected';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get editEntry => 'Edit entry';
+
+  @override
+  String get deleteEntry => 'Delete entry';
+
+  @override
+  String get deleteEntryTitle => 'Delete entry';
+
+  @override
+  String deleteEntryForDate(String date) {
+    return 'Delete entry for $date?';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get discardChangesMessage => 'Your changes will be lost.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discard => 'Discard';
 }

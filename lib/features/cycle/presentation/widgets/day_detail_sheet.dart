@@ -11,8 +11,9 @@ import '../../domain/entities/cycle.dart';
 import '../notifiers/cycle_notifier.dart';
 
 class DayDetailSheet extends ConsumerStatefulWidget {
-  const DayDetailSheet({super.key, required this.date});
+  const DayDetailSheet({super.key, required this.date, this.cycleToEdit});
   final DateTime date;
+  final Cycle? cycleToEdit;
 
   @override
   ConsumerState<DayDetailSheet> createState() => _DayDetailSheetState();
@@ -26,6 +27,12 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
   bool _isSaving = false;
   bool _initialized = false;
   bool _showEndDateError = false;
+
+  bool get _isEditMode => widget.cycleToEdit != null;
+
+  bool _initialPeriodStartSelected = false;
+  bool _initialPeriodEndSelected = false;
+  BleedingIntensity? _initialBleedingIntensity;
 
   static DateTime _dateOnly(DateTime dt) =>
       DateTime(dt.toLocal().year, dt.toLocal().month, dt.toLocal().day);
@@ -52,12 +59,33 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
             _dateOnly(existing.endDate!) == _dateOnly(widget.date);
         _bleedingIntensity = existing.bleedingIntensity;
       }
+      _initialPeriodStartSelected = _periodStartSelected;
+      _initialPeriodEndSelected = _periodEndSelected;
+      _initialBleedingIntensity = _bleedingIntensity;
     });
+  }
+
+  bool _hasUnsavedChanges() {
+    return _periodStartSelected != _initialPeriodStartSelected ||
+        _periodEndSelected != _initialPeriodEndSelected ||
+        _bleedingIntensity != _initialBleedingIntensity;
   }
 
   @override
   void initState() {
     super.initState();
+    if (widget.cycleToEdit != null) {
+      _initialized = true;
+      _existingCycle = widget.cycleToEdit;
+      _periodStartSelected = true;
+      _periodEndSelected = widget.cycleToEdit!.endDate != null &&
+          _dateOnly(widget.cycleToEdit!.endDate!) == _dateOnly(widget.date);
+      _bleedingIntensity = widget.cycleToEdit!.bleedingIntensity;
+      _initialPeriodStartSelected = _periodStartSelected;
+      _initialPeriodEndSelected = _periodEndSelected;
+      _initialBleedingIntensity = _bleedingIntensity;
+      return;
+    }
     final cycles = ref.read(cycleProvider).asData?.value;
     if (cycles != null) {
       _initialized = true;
@@ -69,6 +97,9 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
             _dateOnly(existing.endDate!) == _dateOnly(widget.date);
         _bleedingIntensity = existing.bleedingIntensity;
       }
+      _initialPeriodStartSelected = _periodStartSelected;
+      _initialPeriodEndSelected = _periodEndSelected;
+      _initialBleedingIntensity = _bleedingIntensity;
     }
   }
 
@@ -141,7 +172,36 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
       next.whenData(_initFromCycles);
     });
 
-    return SafeArea(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) async {
+        if (didPop) return;
+        if (!_hasUnsavedChanges()) {
+          if (mounted) Navigator.of(context).pop();
+          return;
+        }
+        final navigator = Navigator.of(context);
+        final discard = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l10n.discardChangesTitle),
+            content: Text(l10n.discardChangesMessage),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(l10n.keepEditing),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(true),
+                style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                child: Text(l10n.discard),
+              ),
+            ],
+          ),
+        );
+        if (discard == true && mounted) navigator.pop();
+      },
+      child: SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -243,13 +303,14 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
                   disabledBackgroundColor:
                       colorScheme.primary.withValues(alpha: 0.5),
                 ),
-                child: Text(l10n.save),
+                child: Text(_isEditMode ? l10n.update : l10n.save),
               ),
             ),
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 }
 
