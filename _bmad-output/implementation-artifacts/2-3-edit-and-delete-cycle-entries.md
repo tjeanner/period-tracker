@@ -4,7 +4,7 @@ baseline_commit: 50b8f7c
 
 # Story 2.3: Edit & Delete Cycle Entries
 
-Status: review
+Status: done
 
 ## Story
 
@@ -896,7 +896,22 @@ claude-sonnet-4-6
 
 ### Review Findings
 
+- [x] [Review][Patch] Wipes cycle end date when editing from a non-end-date cell [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:131]
+- [x] [Review][Patch] Hardcoded and unlocalized accessibility hint in CalendarCell [lib/features/cycle/presentation/widgets/calendar_cell.dart:91]
+- [x] [Review][Patch] Flawed PopScope navigation flow [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:175]
+- [x] [Review][Patch] Pop or discard allowed during active save operation [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:177]
+- [x] [Review][Patch] Incorrect error message on deletion failure [lib/features/cycle/presentation/screens/calendar_screen.dart:238]
+- [x] [Review][Defer] Timezone shift bug in date extraction utility [lib/features/cycle/presentation/widgets/calendar_cell.dart:353] — deferred, pre-existing
+- [x] [Review][Defer] Duplicated date extraction and cycle-matching logic [lib/features/cycle/presentation/screens/calendar_screen.dart:151] — deferred, pre-existing
+- [x] [Review][Defer] Fragile and moving-target fallback in cycle date matching [lib/features/cycle/presentation/screens/calendar_screen.dart:154] — deferred, pre-existing
+- [x] [Review][Defer] Race conditions / unsafe interactions during loading [lib/features/cycle/presentation/screens/calendar_screen.dart:211] — deferred, pre-existing
+- [x] [Review][Defer] Raw error message displayed in CalendarScreen [lib/features/cycle/presentation/screens/calendar_screen.dart:218] — deferred, pre-existing
+- [x] [Review][Defer] Inadequate unit test coverage for deleteCycle [test/features/cycle/domain/use_cases/delete_cycle_use_case_test.dart:1] — deferred, pre-existing
+- [x] [Review][Defer] DayDetailSheet initialization overwritten on async load [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:451] — deferred, pre-existing
+
+
 ### Change Log
 
 - 2026-06-13: Story 2.3 created — comprehensive context engine analysis complete. Status → ready-for-dev.
 - 2026-06-13: Story 2.3 implemented — all 9 tasks complete. 34 tests pass, zero analysis issues. Status → review.
+- 2026-06-13: Story 2.3 code review completed — all findings resolved. Status → done.

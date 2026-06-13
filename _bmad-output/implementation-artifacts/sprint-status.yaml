@@ -35,7 +35,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 
 generated: 2026-06-11
-last_updated: 2026-06-13 (updated by create-story 2.3)
+last_updated: 2026-06-13 (updated by code-review 2.3)
 project: Period Tracker
 project_key: NOKEY
 tracking_system: file-system
@@ -55,7 +55,7 @@ development_status:
   epic-2: in-progress
   2-1-log-period-start-cycle-stack-and-calendar-foundation: done
   2-2-log-period-end-and-bleeding-intensity: done
-  2-3-edit-and-delete-cycle-entries: review
+  2-3-edit-and-delete-cycle-entries: done
   2-4-calendar-phase-visualization-and-month-navigation: backlog
   2-5-symptom-logging: backlog
   2-6-edit-and-delete-symptom-entries: backlog

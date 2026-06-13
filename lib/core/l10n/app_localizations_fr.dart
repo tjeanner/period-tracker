@@ -150,4 +150,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get discard => 'Abandonner';
+
+  @override
+  String get editOrDeleteEntryHint => 'Modifier ou supprimer l\'entrée';
+
+  @override
+  String get deleteError =>
+      'Impossible de supprimer l\'entrée. Veuillez réessayer.';
 }

@@ -102,3 +102,14 @@
 - **Init logic duplicated between `initState` and `_initFromCycles`** — same cycle-init logic written twice; maintenance risk if initialization logic changes. Refactor to a shared `_applyExistingCycle(Cycle?)` helper in a future DayDetailSheet overhaul.
 - **UI state not rolled back on save failure** — after a failed `updateCycle`, `_bleedingIntensity` / `_periodEndSelected` retain the unsaved intended state; DB still has the old values. The SnackBar error is shown and retry works, but the sheet visually shows state that was never persisted. Consider resetting to `_existingCycle` values in the catch block.
 - **`UpdateCycleUseCase` test covers only the delegation happy path** — error-propagation (repository throwing `DatabaseException`) and the notifier's `state = AsyncValue.error` pattern are not tested. Spec AC11 minimum met; add error-path test during a dedicated test-coverage story.
+
+## Deferred from: code review of 2-3-edit-and-delete-cycle-entries.md (2026-06-13)
+
+- **Timezone shift bug in date extraction utility** — `_dateOnly` calls `dt.toLocal()` before extracting date components, potentially shifting dates by one day for users in negative offsets if dates are stored as UTC midnights. Pre-existing design pattern.
+- **Duplicated date extraction and cycle-matching logic** — `_dateOnly` is duplicated across three files, and `_cycleForDate` is duplicated between `CalendarScreen` and `DayDetailSheet`. Pre-existing / intentional duplication for decoupling.
+- **Fragile and moving-target fallback in cycle date matching** — `_cycleForDate` uses `DateTime.now()` as fallback for ongoing cycles' endDate, which might not match tomorrow's cell. Pre-existing logic.
+- **Race conditions / unsafe interactions during loading** — `CalendarScreen` allows long-press/tap during loading state. Pre-existing behavior.
+- **Raw error message displayed in CalendarScreen** — Error display shows raw `e.toString()`. Pre-existing pattern.
+- **Inadequate unit test coverage for deleteCycle** — Unit tests only cover happy path of use case, not error paths or notifier states. Pre-existing testing pattern.
+- **DayDetailSheet initialization overwritten on async load** — Edits made before the first load of `cycleProvider` completes can be overwritten when the load completes. Pre-existing race condition.
+

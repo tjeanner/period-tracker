@@ -235,7 +235,7 @@ class _CycleActionSheetState extends ConsumerState<_CycleActionSheet> {
       if (mounted) {
         setState(() => _isDeleting = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).saveError)),
+          SnackBar(content: Text(AppLocalizations.of(context).deleteError)),
         );
       }
     }

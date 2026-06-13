@@ -91,7 +91,7 @@ class CalendarCell extends StatelessWidget {
     return Semantics(
       label: semanticLabel,
       button: true,
-      onLongPressHint: onLongPress != null ? 'Edit or delete entry' : null,
+      onLongPressHint: onLongPress != null ? l10n.editOrDeleteEntryHint : null,
       child: GestureDetector(
         onTap: onTap,
         onLongPress: onLongPress,

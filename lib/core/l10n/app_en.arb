@@ -54,5 +54,7 @@
   "discardChangesTitle": "Discard changes?",
   "discardChangesMessage": "Your changes will be lost.",
   "keepEditing": "Keep editing",
-  "discard": "Discard"
+  "discard": "Discard",
+  "editOrDeleteEntryHint": "Edit or delete entry",
+  "deleteError": "Could not delete entry. Please try again."
 }

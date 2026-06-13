@@ -27,6 +27,7 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
   bool _isSaving = false;
   bool _initialized = false;
   bool _showEndDateError = false;
+  bool _canPop = false;
 
   bool get _isEditMode => widget.cycleToEdit != null;
 
@@ -128,7 +129,11 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
         final updated = Cycle(
           id: _existingCycle!.id,
           startDate: _existingCycle!.startDate,
-          endDate: _periodEndSelected ? widget.date : null,
+          endDate: _periodEndSelected
+              ? widget.date
+              : (_existingCycle!.endDate != null && _dateOnly(_existingCycle!.endDate!) == _dateOnly(widget.date)
+                  ? null
+                  : _existingCycle!.endDate),
           bleedingIntensity: _bleedingIntensity,
         );
         await ref.read(cycleProvider.notifier).updateCycle(updated);
@@ -173,10 +178,11 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
     });
 
     return PopScope(
-      canPop: false,
+      canPop: _canPop,
       onPopInvokedWithResult: (bool didPop, Object? result) async {
-        if (didPop) return;
+        if (didPop || _isSaving) return;
         if (!_hasUnsavedChanges()) {
+          setState(() => _canPop = true);
           if (mounted) Navigator.of(context).pop();
           return;
         }
@@ -199,7 +205,10 @@ class _DayDetailSheetState extends ConsumerState<DayDetailSheet> {
             ],
           ),
         );
-        if (discard == true && mounted) navigator.pop();
+        if (discard == true && mounted) {
+          setState(() => _canPop = true);
+          navigator.pop();
+        }
       },
       child: SafeArea(
       child: Column(

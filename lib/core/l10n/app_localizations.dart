@@ -361,6 +361,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discard'**
   String get discard;
+
+  /// No description provided for @editOrDeleteEntryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit or delete entry'**
+  String get editOrDeleteEntryHint;
+
+  /// No description provided for @deleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete entry. Please try again.'**
+  String get deleteError;
 }
 
 class _AppLocalizationsDelegate

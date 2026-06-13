@@ -148,4 +148,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discard => 'Discard';
+
+  @override
+  String get editOrDeleteEntryHint => 'Edit or delete entry';
+
+  @override
+  String get deleteError => 'Could not delete entry. Please try again.';
 }
