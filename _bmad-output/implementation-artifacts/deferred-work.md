@@ -89,6 +89,10 @@
 - **`FlutterLogo` placeholder dans PrivacyScreen** — À remplacer par `Image.asset('assets/icon/app_icon.png', width: 80, height: 80)` lors de la configuration des assets app icon (story future).
 - **Background dark mode PrivacyScreen** — `colorScheme.primaryContainer` en dark mode ≠ `AppColors.primarySurfaceTint` (#F5EAF5) de la spec AC2. Décision intentionnelle prise en 1ère review pour le support dark mode. Revisiter si le design system dark mode est formalisé.
 
+## Deferred from: code review of 2-2-log-period-end-and-bleeding-intensity 3rd pass (2026-06-13)
+
+- **Fermeture silencieuse sur doublon de startDate sans feedback utilisateur** — en mode création, quand un doublon de startDate est détecté, la sheet se ferme silencieusement sans notifier l'utilisateur ; toute sélection (intensité, fin de règles) est discarded. Décision UX intentionnelle Story 2.1 ; Story 2.3 redesigne le flux édition.
+
 ## Deferred from: code review of 2-2-log-period-end-and-bleeding-intensity (2026-06-12)
 
 - **`copyWith` null-clearing limitation (`endDate`/`bleedingIntensity`)** — `field ?? this.field` pattern in `Cycle.copyWith` cannot clear nullable fields to `null`. Documented known limitation; `_save()` correctly constructs `Cycle(...)` explicitly as workaround. Address with sentinel/wrapper pattern if future callers need null-clearing semantics.

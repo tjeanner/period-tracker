@@ -4,8 +4,8 @@ baseline_commit: 5c2e553
 
 # Story 2.2: Log Period End & Bleeding Intensity
 
-Status: done
-<!-- 2nd review pass complete: 3 patches applied, 5 deferred -->
+Status: in-progress
+<!-- 3rd review pass: 1 new patch, 0 defer, 7 dismissed — 2 patches open total (incl. 1 from 2nd pass) -->
 
 ## Story
 
@@ -938,6 +938,9 @@ claude-sonnet-4-6
 - [x] [Review][Defer] Init logic duplicated between `initState` and `_initFromCycles` — refactor concern, not a correctness bug [`day_detail_sheet.dart`] — deferred
 - [x] [Review][Defer] UI state not rolled back on save failure — `_bleedingIntensity`/`_periodEndSelected` retain unsaved state; SnackBar error shown, retry works [`day_detail_sheet.dart`] — deferred, acceptable UX for scope
 - [x] [Review][Defer] `UpdateCycleUseCase` test covers only delegation happy path — error-propagation through notifier untested; spec AC11 minimum met [`test/features/cycle/domain/use_cases/update_cycle_use_case_test.dart`] — deferred
+- [ ] [Review][Patch] Toggle fin des règles : état sélectionné+désactivé simultané — en mode création, toggler Period Start OFF ne remet pas `_periodEndSelected` à `false` ; le toggle affiche FilledButton (sélectionné) ET le hint "Set a period start first" simultanément — violation AC2 [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart:~188`]
+- [x] [Review][Defer] Fermeture silencieuse sur doublon de startDate sans feedback utilisateur — quand un doublon de startDate est détecté en mode création, la sheet se ferme silencieusement en supprimant les sélections (intensité, fin de règles) sans toast ni signal [`day_detail_sheet.dart:_save()`] — deferred, décision UX intentionnelle Story 2.1 ; Story 2.3 redesigne le flux édition
+- [ ] [Review][Patch] `_periodEndSelected` pré-rempli à `true` pour toute date dans un cycle terminé — `_initFromCycles` utilise `existing.endDate != null` sans vérifier que `widget.date == existing.endDate` ; ouvrir la sheet pour une date au milieu d'un cycle terminé (ex. June 12 alors que endDate = June 15) puis sauvegarder tronque silencieusement le cycle à June 12 ; corriger en `existing.endDate != null && _dateOnly(widget.date) == _dateOnly(existing.endDate!)` [`lib/features/cycle/presentation/widgets/day_detail_sheet.dart:~100`]
 
 ### Change Log
 
