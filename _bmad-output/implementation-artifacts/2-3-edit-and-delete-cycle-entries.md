@@ -910,8 +910,19 @@ claude-sonnet-4-6
 - [x] [Review][Defer] DayDetailSheet initialization overwritten on async load [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:451] — deferred, pre-existing
 
 
+### Review Findings (2026-06-16)
+
+- [x] [Review][Defer] `_cycleForDate` DateTime.now() fallback — future-month cells cannot match ongoing cycles; future dates always open add mode [lib/features/cycle/presentation/screens/calendar_screen.dart:43] — deferred, pre-existing
+- [x] [Review][Defer] `_hasUnsavedChanges` forces `_periodStartSelected=true` in edit mode — initial snapshot matches forced value making dirty-check internally consistent but semantically disconnected from the actual Cycle startDate [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:83] — deferred, pre-existing UX design
+- [x] [Review][Defer] `state=AsyncValue.error` immediately overwritten by `ref.invalidateSelf()` — listeners watching cycleProvider for error state will never observe it; error display relies solely on rethrow+SnackBar [lib/features/cycle/presentation/notifiers/cycle_notifier.dart:63] — deferred, intentional pattern
+- [x] [Review][Defer] `PopScope(canPop: false)` snap-back on pristine sheet dismiss; rapid double-back during discard dialog can leave sheet open if mounted=false [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:180] — deferred, documented behavior per spec
+- [x] [Review][Defer] `_initFromCycles` may overwrite user changes before first async emit in create mode [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:55] — deferred, pre-existing
+- [x] [Review][Defer] Delete confirmation "entry for {date}" misleading for multi-day cycles — entire cycle deleted, not just tapped date [lib/features/cycle/presentation/screens/calendar_screen.dart:204] — deferred, spec-prescribed wording (AC#4)
+- [x] [Review][Defer] `_canPop` not reset to false if navigator.pop() skipped due to !mounted — unsaved-changes guard permanently disabled [lib/features/cycle/presentation/widgets/day_detail_sheet.dart:210] — deferred, theoretical edge case
+
 ### Change Log
 
 - 2026-06-13: Story 2.3 created — comprehensive context engine analysis complete. Status → ready-for-dev.
 - 2026-06-13: Story 2.3 implemented — all 9 tasks complete. 34 tests pass, zero analysis issues. Status → review.
 - 2026-06-13: Story 2.3 code review completed — all findings resolved. Status → done.
+- 2026-06-16: Story 2.3 2nd code review — 0 patch / 0 decision, 7 deferred (all pre-existing), 12 dismissed. Status → done.

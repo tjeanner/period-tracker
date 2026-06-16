@@ -103,6 +103,14 @@
 - **UI state not rolled back on save failure** — after a failed `updateCycle`, `_bleedingIntensity` / `_periodEndSelected` retain the unsaved intended state; DB still has the old values. The SnackBar error is shown and retry works, but the sheet visually shows state that was never persisted. Consider resetting to `_existingCycle` values in the catch block.
 - **`UpdateCycleUseCase` test covers only the delegation happy path** — error-propagation (repository throwing `DatabaseException`) and the notifier's `state = AsyncValue.error` pattern are not tested. Spec AC11 minimum met; add error-path test during a dedicated test-coverage story.
 
+## Deferred from: code review of 2-3-edit-and-delete-cycle-entries.md 2nd pass (2026-06-16)
+
+- **`_hasUnsavedChanges` forced `_periodStartSelected=true` in edit mode** — initial snapshot matches the forced `true` value, making the dirty-check internally consistent but semantically disconnected from the Cycle's actual startDate. Address during a future DayDetailSheet overhaul if edit-mode dirty detection becomes unreliable.
+- **`state=AsyncValue.error` silently cleared by `ref.invalidateSelf()`** — `deleteCycle` (and `updateCycle`) set error state then immediately schedule invalidation; any widget watching `cycleProvider` for error state never observes the error. Error display path relies entirely on rethrow+SnackBar. Intentional pattern; revisit if an error-observing listener is added.
+- **`PopScope(canPop: false)` snap-back for pristine sheets** — a clean sheet snaps back briefly on first swipe before `onPopInvokedWithResult` dismisses it programmatically. Documented in spec as expected. Rapid double-back during discard dialog can leave sheet open if `mounted=false`. Address if user testing reveals UX friction.
+- **Delete confirmation wording misleads on multi-day cycles** — dialog says "Delete entry for {date}?" but deletes the entire cycle. Spec-prescribed wording (AC#4). Revisit in a future UX pass: e.g., "Delete period starting [startDate]?".
+- **`_canPop` not reset after failed pop** — once set to `true`, if `navigator.pop()` is skipped (`!mounted`), `_canPop` remains `true` and the unsaved-changes guard is permanently disabled. Practical impact near-zero (widget is disposing). Fix by resetting `_canPop = false` when the pop is skipped.
+
 ## Deferred from: code review of 2-3-edit-and-delete-cycle-entries.md (2026-06-13)
 
 - **Timezone shift bug in date extraction utility** — `_dateOnly` calls `dt.toLocal()` before extracting date components, potentially shifting dates by one day for users in negative offsets if dates are stored as UTC midnights. Pre-existing design pattern.
